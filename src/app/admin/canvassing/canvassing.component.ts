@@ -33,7 +33,7 @@ export class CanvassingComponent implements OnInit {
     'Reset',
   ];
   group = this.groups[0];
-  rows: { unit: number | null; label: string; note: string; vote: string; proxy: string; isPrimary: boolean; isOffsite: boolean; booklet: boolean; rawGroup?: any }[] = [];
+  rows: { unit: number | null; label: string; note: string; vote: string; proxy: string; isPrimary: boolean; isOffsite: boolean; booklet: boolean; hasMessage: boolean; hasUsps: boolean; rawGroup?: any }[] = [];
   noteVisible = false;
   noteText = '';
   forPercent = '0.0';
@@ -70,7 +70,7 @@ export class CanvassingComponent implements OnInit {
 
     const { data, error } = await this.supabase.client
       .from('election')
-      .select('unit, name, notes, vote, proxy, "group", booklet')
+      .select('unit, name, notes, vote, proxy, "group", booklet, message, usps, gmail')
       .gte('unit', this.group.from)
       .lte('unit', this.group.to)
       .order('unit');
@@ -89,6 +89,8 @@ export class CanvassingComponent implements OnInit {
       isPrimary: String(row.group ?? '').trim().toLowerCase() === 'primary',
       isOffsite: String(row.group ?? '').trim().toLowerCase() === 'offsite',
       booklet: !!row.booklet,
+      hasMessage: row.message != null || row.gmail != null,
+      hasUsps: row.usps != null,
       rawGroup: row.group,
     }));
   }

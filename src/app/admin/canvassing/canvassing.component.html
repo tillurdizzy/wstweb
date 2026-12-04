@@ -27,6 +27,12 @@
               <span *ngIf="row.booklet" class="vote-box booklet" title="Gave booklet">
                 <i class="pi pi-book"></i>
               </span>
+              <span *ngIf="row.hasMessage" class="vote-box message" title="Message or Gmail">
+                <i class="pi pi-comment"></i>
+              </span>
+              <span *ngIf="row.hasUsps" class="vote-box usps" title="USPS">
+                <i class="pi pi-envelope"></i>
+              </span>
             </td>
             <td class="icon">
               <p-button icon="pi pi-comment" severity="secondary" [styleClass]="row.isPrimary ? 'primary-comment' : ''" (click)="showNote(row)"></p-button>
