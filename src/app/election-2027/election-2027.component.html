@@ -1,0 +1,78 @@
+<div class="content-container">
+  <p-card>
+    <div class="card-content">
+      <img src="/election-2027/election-banner.png" alt="Westbury Square Annual Election 2027" class="banner" />
+      <div class="buttons-container">
+        <p-fluid>
+          <div class="button-container">
+            <p-button label="Meet the Candidates" (onClick)="scrollTo('candidates')"></p-button>
+          </div>
+          <div class="button-container">
+            <p-button label="Practical Priorities" (onClick)="scrollTo('priorities')"></p-button>
+          </div>
+        </p-fluid>
+      </div>
+
+      <section id="candidates" class="section">
+        <h2>Meet the Candidates</h2>
+        <div class="candidate" *ngFor="let c of candidates; let last = last">
+          <img [src]="c.photo" [alt]="c.name" class="photo" />
+          <h3>{{ c.name }}</h3>
+          <p *ngFor="let para of c.paragraphs">{{ para }}</p>
+          <hr class="divider" *ngIf="!last" />
+        </div>
+      </section>
+
+      <img src="/election-2027/old_vs_new_board.jpg" alt="Old vs new board" class="banner section-image" />
+
+      <section id="priorities" class="section">
+        <h2>Six Practical Priorities</h2>
+
+        <h3>1. Update the Bylaws</h3>
+        <ul>
+          <li>Add a step-down quorum (e.g., 50% → 40% → 30%).</li>
+          <li>Limit or better control proxies so they can’t be withheld at the last minute to kill quorum.</li>
+          <li>Modernize language around meetings, notices, and technology.</li>
+        </ul>
+
+        <h3>2. Form a Parking & Rules Enforcement Committee</h3>
+        <ul>
+          <li>Monitor guest and registered parking.</li>
+          <li>Address ongoing violations (pet waste, overnight trash, improper parking, etc.).</li>
+          <li>Authority to issue warnings; Fines require approval of the Board.</li>
+          <li>Give the Board a consistent, fair way to enforce the existing rules instead of selective or nonexistent enforcement.</li>
+        </ul>
+
+        <h3>3. Restore Basic Transparency and Record-Keeping</h3>
+        <ul>
+          <li>Start keeping and publishing meeting minutes.</li>
+          <li>Respond to owner requests and certified demand letters.</li>
+          <li>Disclose major expenses (post receipts or summaries of large projects).</li>
+        </ul>
+
+        <h3>4. Complete an Annual Audit and Clean Up the Financials</h3>
+        <ul>
+          <li>Commission the long-overdue audit.</li>
+          <li>Establish a simple, regular process so owners can see how money is spent.</li>
+        </ul>
+
+        <h3>5. Establish Open Communication and Modern Tools</h3>
+        <ul>
+          <li>Use the existing WST Community WhatsApp group for routine notices.</li>
+          <li>Move toward electronic voting options where practical.</li>
+          <li>Provide timely updates during outages or major projects.</li>
+        </ul>
+
+        <h3>6. Maintenance: Preventative, Work Orders & Coordination</h3>
+        <ul>
+          <li>Do a basic assessment of major systems and set a simple multi-year Preventative Maintenance Plan.</li>
+          <li>Enforce maintenance calls only through official channels.</li>
+          <li>Coordinate maintenance priority, scheduling and completion.</li>
+        </ul>
+      </section>
+
+        <img src="/election-2027/old_vs_new_house3.jpg" alt="Old vs new house" class="banner section-image" />
+    </div>
+
+  </p-card>
+</div>

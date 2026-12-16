@@ -1,0 +1,86 @@
+.card-content {
+  text-align: left;
+}
+
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 0 16px 0;
+}
+
+.section-image {
+  width: 92%;
+  max-width: 400px;
+  margin: 24px auto;
+}
+
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  max-width: 250px;
+  width: 100%;
+  margin: 0 auto 24px auto;
+}
+
+.button-container {
+  margin-bottom: 10px;
+}
+
+.section {
+  margin-top: 32px;
+  scroll-margin-top: 16px;
+}
+
+h2 {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #3e4a4a;
+  text-align: center;
+}
+
+h3 {
+  margin: 18px 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3e4a4a;
+}
+
+p {
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+ul {
+  margin: 0 0 16px 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.candidate {
+  margin-bottom: 8px;
+}
+
+.photo {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0 auto 12px auto;
+  background: #e5e7eb;
+}
+
+.divider {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #ccc;
+}

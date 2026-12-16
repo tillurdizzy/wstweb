@@ -29,6 +29,7 @@ import { EventsComponent } from "./news/events/events.component";
 import { ActivatedRouteSnapshot } from "@angular/router";
 import { WhatsappComponent } from "./home/whatsapp/whatsapp.component";
 import { CanvassingComponent } from "./admin/canvassing/canvassing.component";
+import { Election2027Component } from "./election-2027/election-2027.component";
 
 const preserveFragmentResolver: ResolveFn<string | null> = (
   route: ActivatedRouteSnapshot
@@ -45,6 +46,7 @@ export const routes: Routes = [
       { path: "", redirectTo: "home", pathMatch: "full" },
       { path: "login", component: LoginComponent },
       { path: "home", component: HomeComponent },
+      { path: "election-2027", component: Election2027Component, title: "Election 2027" },
       { path: 'whatsapp', component: WhatsappComponent, title: 'WST WhatsApp' },
       {
         path: "news",
