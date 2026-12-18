@@ -84,3 +84,31 @@ li {
   border: 0;
   border-top: 1px solid #ccc;
 }
+
+.whatsapp-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 20px 0;
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.whatsapp-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.vote-header {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin: 8px 0 14px 0;
+  letter-spacing: 0.02em;
+}
+
+.underline {
+  text-decoration: underline;
+}
