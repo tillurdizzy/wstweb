@@ -1,33 +1,147 @@
-<div class="content-container">
-  <p-card>
-    <ng-template #title>Welcome</ng-template>
-    <div class="card-content">
-      <p *ngIf="userEmail">{{ userEmail }}</p>
-      <p *ngIf="!userEmail">Westbury Square Townhomes</p>
+<div class="home-page">
+  <!-- Branded Welcome Hero -->
+  <section class="hero-card">
+    <div class="hero-kicker">Westbury Square Townhomes</div>
 
-      <div class="buttons-container">
-        <p-fluid>
-          <div class="button-container">
-            <p-button label="News and Events" severity="warn" routerLink="/news"></p-button>
-          </div>
-          <div class="button-container">
-            <p-button label="Join the WST WhatsApp Group!" severity="success" routerLink="/whatsapp"></p-button>
-          </div>
-          <div class="button-container">
-            <p-button label="Management" routerLink="/management"></p-button>
-          </div>
-          <div class="button-container">
-            <p-button label="Governance" routerLink="/governance"></p-button>
-          </div>
-        
-          <div class="button-container">
-            <p-button label="My Account" (onClick)="goToAccount()"></p-button>
-          </div>
-           <div class="button-container">
-            <p-button *ngIf="isAdmin" label="Admin View" routerLink="/admin"></p-button>
-          </div>
-        </p-fluid>
+    <ng-container *ngIf="isLoggedIn; else guestHero">
+      <h1 class="hero-title">Welcome back{{ ownerName ? ', ' + ownerName : '' }}</h1>
+      <div class="hero-badges">
+        <span class="hero-pill" *ngIf="unitLabel">
+          <i class="pi pi-home"></i>
+          {{ unitLabel }}
+        </span>
+        <span class="hero-pill admin-pill" *ngIf="isAdmin">
+          <i class="pi pi-shield"></i>
+          Admin
+        </span>
       </div>
+    </ng-container>
+
+    <ng-template #guestHero>
+      <h1 class="hero-title">Owners Portal</h1>
+      <p class="hero-subtitle">
+        Community updates, HOA resources, and owner services in one place.
+      </p>
+      <button type="button" class="hero-cta" (click)="goToAccount()">
+        <i class="pi pi-sign-in"></i>
+        <span>Sign In to Your Unit</span>
+      </button>
+    </ng-template>
+  </section>
+
+  <!-- Primary Quick Actions (2-column mobile tile grid) -->
+  <section class="section-block">
+    <h2 class="section-heading">Quick Actions</h2>
+    <div class="quick-grid">
+      <button type="button" class="quick-tile" (click)="goToForm('/management/forms/work-order')">
+        <span class="tile-icon tile-slate">
+          <i class="pi pi-wrench"></i>
+        </span>
+        <span class="tile-title">Work Order</span>
+        <span class="tile-sub">Report maintenance</span>
+      </button>
+
+      <button type="button" class="quick-tile" (click)="goToForm('/management/forms/violation-report')">
+        <span class="tile-icon tile-amber">
+          <i class="pi pi-exclamation-triangle"></i>
+        </span>
+        <span class="tile-title">Violation</span>
+        <span class="tile-sub">Report an issue</span>
+      </button>
+
+      <a class="quick-tile" [routerLink]="['/management/hoa-dues']">
+        <span class="tile-icon tile-emerald">
+          <i class="pi pi-wallet"></i>
+        </span>
+        <span class="tile-title">HOA Dues</span>
+        <span class="tile-sub">Zelle payment info</span>
+      </a>
+
+      <button type="button" class="quick-tile" (click)="goToAccount()">
+        <span class="tile-icon tile-indigo">
+          <i class="pi pi-car"></i>
+        </span>
+        <span class="tile-title">My Unit</span>
+        <span class="tile-sub">Residents &amp; cars</span>
+      </button>
     </div>
-  </p-card>
+  </section>
+
+  <!-- Community & Association Directory Card -->
+  <section class="section-block">
+    <h2 class="section-heading">Community &amp; Info</h2>
+    <div class="list-card">
+      <a class="list-row" [routerLink]="['/news']">
+        <span class="row-icon row-amber">
+          <i class="pi pi-calendar"></i>
+        </span>
+        <div class="row-copy">
+          <div class="row-title">News &amp; Events</div>
+          <div class="row-sub">Latest newsletter &amp; upcoming dates</div>
+        </div>
+        <i class="pi pi-chevron-right row-chevron"></i>
+      </a>
+
+      <a class="list-row" [routerLink]="['/whatsapp']">
+        <span class="row-icon row-whatsapp">
+          <i class="pi pi-comments"></i>
+        </span>
+        <div class="row-copy">
+          <div class="row-title">WST WhatsApp Group</div>
+          <div class="row-sub">Join neighbors for live community updates</div>
+        </div>
+        <i class="pi pi-chevron-right row-chevron"></i>
+      </a>
+
+      <a class="list-row" [routerLink]="['/management/information']">
+        <span class="row-icon row-slate">
+          <i class="pi pi-briefcase"></i>
+        </span>
+        <div class="row-copy">
+          <div class="row-title">Management Office</div>
+          <div class="row-sub">Canady &amp; Canady hours &amp; info</div>
+        </div>
+        <i class="pi pi-chevron-right row-chevron"></i>
+      </a>
+
+      <a class="list-row" [routerLink]="['/governance']">
+        <span class="row-icon row-teal">
+          <i class="pi pi-file"></i>
+        </span>
+        <div class="row-copy">
+          <div class="row-title">Governance &amp; Documents</div>
+          <div class="row-sub">Board, committees, bylaws &amp; rules</div>
+        </div>
+        <i class="pi pi-chevron-right row-chevron"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Admin-Only Quick Access -->
+  <section class="section-block" *ngIf="isAdmin">
+    <h2 class="section-heading">Admin Tools</h2>
+    <div class="list-card admin-card">
+      <a class="list-row" [routerLink]="['/admin/unit-search']">
+        <span class="row-icon row-admin">
+          <i class="pi pi-search"></i>
+        </span>
+        <div class="row-copy">
+          <div class="row-title">Unit Search</div>
+          <div class="row-sub">Look up or edit any unit, owner, or vehicle</div>
+        </div>
+        <i class="pi pi-chevron-right row-chevron"></i>
+      </a>
+
+      <a class="list-row" [routerLink]="['/admin']">
+        <span class="row-icon row-admin">
+          <i class="pi pi-shield"></i>
+        </span>
+        <div class="row-copy">
+          <div class="row-title">Admin Dashboard</div>
+          <div class="row-sub">All management &amp; admin tools</div>
+        </div>
+        <i class="pi pi-chevron-right row-chevron"></i>
+      </a>
+    </div>
+  </section>
 </div>

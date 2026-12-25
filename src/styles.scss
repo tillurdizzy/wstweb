@@ -1,48 +1,69 @@
 @import 'primeicons/primeicons.css';
 
+:root {
+  --wst-primary: #374848;
+  --wst-primary-light: #4b6161;
+  --wst-primary-soft: #eef2f2;
+  --wst-accent: #c86d3b;
+  --wst-accent-soft: #fdf2ec;
+  --wst-bg: #f3f5f6;
+  --wst-surface: #ffffff;
+  --wst-border: #e4e8eb;
+  --wst-text: #1e293b;
+  --wst-text-muted: #64748b;
+  --wst-header-height: 56px;
+  --wst-bottom-nav-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   color-scheme: light;
   height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--wst-bg);
+  color: var(--wst-text);
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 p-card {
+  display: block;
   width: 100%;
   box-sizing: border-box;
-  overflow: hidden;
-  margin-top: 20px;
-  border-radius: 4px;
+  margin-top: 8px;
 }
 
-/* Content container for centering */
+.p-card {
+  border: 1px solid var(--wst-border);
+}
+
+.p-card-title {
+  color: var(--wst-text);
+  letter-spacing: -0.01em;
+}
+
+/* Main mobile-first content shell */
 .content-container {
   width: 100%;
-  max-width: 480px;
-  min-width: 340px;
+  max-width: 540px;
+  min-width: 0;
   margin: 0 auto;
-  padding: 10px;
+  padding: 12px 14px;
   box-sizing: border-box;
   flex-grow: 1;
-}
-
-/* Responsive adjustments */
-@media (max-width: 340px) {
-  .content-container {
-    min-width: 100%;
-    padding: 5px;
-  }
-}
-
-/* Custom styles for PrimeNG components (if needed) */
-:host {
-  display: block;
 }
 
 .content-container .content-container {
@@ -53,37 +74,127 @@ p-card {
   padding: 0;
 }
 
+/* Prevent iOS auto-zoom on form fields while keeping comfortable Android/iOS sizing */
 textarea,
 input,
 select {
   font-size: 16px;
+  font-family: inherit;
 }
 
+/* Shared mobile-friendly horizontal section tabs (used in News, Management, Governance, Forms) */
+.section-tabs-wrap {
+  margin: 0 0 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 
-// Forms
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.section-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  background-color: #e6ebed;
+  border-radius: 12px;
+  min-width: 100%;
+  width: max-content;
+}
+
+.section-tabs.segmented {
+  width: 100%;
+
+  .section-tab {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+
+.section-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  user-select: none;
+
+  i {
+    font-size: 0.9rem;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.active {
+    background-color: #ffffff;
+    color: var(--wst-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  }
+}
+
+/* Sub-tabs variant (for nested tabs like Forms or Committees) */
+.section-tabs.sub-pills {
+  background-color: transparent;
+  padding: 2px 0;
+  gap: 8px;
+
+  .section-tab {
+    background-color: #ffffff;
+    border: 1px solid var(--wst-border);
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+
+    &.active {
+      background-color: var(--wst-primary);
+      border-color: var(--wst-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(55, 72, 72, 0.22);
+    }
+  }
+}
+
+/* Full-width mobile forms */
 .form-container {
-  width: 260px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
 
   .button-container {
     display: flex;
     gap: 10px;
     justify-content: flex-end;
-    margin-top: 15px;
+    margin-top: 16px;
   }
 
   .field {
-    margin-bottom: 10px;
+    margin-bottom: 14px;
     display: flex;
     flex-direction: column;
+    gap: 4px;
   }
 
   p-button {
     width: 100%;
-    padding: 8px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
+  .p-error,
   p-error {
     color: #dc2626;
     font-size: 12px;
@@ -93,5 +204,182 @@ select {
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+}
+
+/* Navigation drawer styles (global so PrimeNG drawer portal always picks them up) */
+.wst-drawer {
+  .drawer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .drawer-brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--wst-primary);
+  }
+
+  .drawer-brand-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--wst-text-muted);
+  }
+
+  .drawer-email {
+    max-width: 175px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .drawer-admin-chip {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--wst-accent-soft);
+    color: var(--wst-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .drawer-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  .menu-container,
+  .submenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--wst-text);
+    font: 500 0.95rem inherit;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+
+    i {
+      font-size: 1rem;
+      color: var(--wst-text-muted);
+      width: 20px;
+      text-align: center;
+    }
+
+    &:hover,
+    &:active,
+    &.active {
+      background: var(--wst-primary-soft);
+    }
+
+    &.active {
+      color: var(--wst-primary);
+      font-weight: 650;
+
+      i {
+        color: var(--wst-primary);
+      }
+    }
+
+    &.menu-parent {
+      justify-content: space-between;
+    }
+  }
+
+  .menu-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lock-hint {
+    font-size: 0.75rem !important;
+    opacity: 0.65;
+    width: auto !important;
+  }
+
+  .chevron {
+    font-size: 0.8rem !important;
+    transition: transform 0.2s ease;
+
+    &.rotated {
+      transform: rotate(180deg);
+    }
+  }
+
+  .submenu {
+    padding-left: 14px;
+    margin-top: 2px;
+
+    &.hidden {
+      display: none;
+    }
+
+    &.nested {
+      padding-left: 16px;
+    }
+
+    .menu-item {
+      min-height: 42px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+  }
+
+  .menu-divider {
+    height: 1px;
+    background: var(--wst-border);
+    margin: 10px 4px;
+  }
+
+  .menu-section-label {
+    padding: 8px 12px 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--wst-accent);
+  }
+
+  .drawer-footer {
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid var(--wst-border);
+  }
+
+  .drawer-signout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+    font: 600 0.92rem inherit;
+    cursor: pointer;
+
+    &:active {
+      background: #fee2e2;
+    }
   }
 }

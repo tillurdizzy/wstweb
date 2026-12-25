@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SupabaseService } from '../services/supabase.service';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
@@ -40,6 +40,7 @@ export class LoginComponent {
     private fb: FormBuilder,
     private supabaseService: SupabaseService,
     private router: Router,
+    private route: ActivatedRoute,
     private messageService: MessageService
   ) {
     this.loginForm = this.fb.group({
@@ -63,8 +64,13 @@ export class LoginComponent {
         if (password === TEMP_PASSWORD) {
           this.router.navigate(['/password-reset'], { queryParams: { force: '1' } });
         } else {
-          const admin = await this.supabaseService.isAdmin();
-          this.router.navigate([admin ? '/admin' : '/units']);
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+          if (returnUrl && returnUrl.startsWith('/')) {
+            this.router.navigateByUrl(returnUrl);
+          } else {
+            const admin = await this.supabaseService.isAdmin();
+            this.router.navigate([admin ? '/admin' : '/units']);
+          }
         }
       }
     } catch (error) {

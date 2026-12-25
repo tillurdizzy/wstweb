@@ -1,178 +1,314 @@
-<p-drawer [(visible)]="visible" [style]="{ width: '300px' }" position="left">
-  <div class="flex flex-col h-full">
-    <div class="overflow-y-auto">
-      <ul class="list-none p-4 m-0 menu-container">
+<p-drawer [(visible)]="visible" [style]="{ width: '300px', maxWidth: '85vw' }" position="left" styleClass="wst-drawer">
+  <ng-template #header>
+    <div class="drawer-brand">
+      <div class="drawer-brand-title">Westbury Square</div>
+      <div class="drawer-brand-sub" *ngIf="isLoggedIn; else guestSub">
+        <span class="drawer-email">{{ userEmail }}</span>
+        <span class="drawer-admin-chip" *ngIf="isAdmin">Admin</span>
+      </div>
+      <ng-template #guestSub>
+        <div class="drawer-brand-sub">Owners Portal</div>
+      </ng-template>
+    </div>
+  </ng-template>
+
+  <div class="drawer-body">
+    <ul class="menu-container">
+      <li>
+        <a pRipple [routerLink]="['/home']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+          <i class="pi pi-home"></i>
+          <span>Home</span>
+        </a>
+      </li>
+
+      <li>
+        <a pRipple [routerLink]="['/whatsapp']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+          <i class="pi pi-comments"></i>
+          <span>WST WhatsApp Group</span>
+        </a>
+      </li>
+
+      <li>
+        <button type="button" pRipple class="menu-item menu-parent" (click)="toggleSubmenu('news')">
+          <span class="menu-label"><i class="pi pi-calendar"></i>News &amp; Events</span>
+          <i class="pi pi-chevron-down chevron" [class.rotated]="expandedSubmenus['news']"></i>
+        </button>
+        <ul class="submenu" [class.hidden]="!expandedSubmenus['news']">
+          <li>
+            <a pRipple [routerLink]="['/news/letter']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+              <i class="pi pi-book"></i>
+              <span>Newsletter</span>
+            </a>
+          </li>
+          <li>
+            <a pRipple [routerLink]="['/news/events']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+              <i class="pi pi-calendar"></i>
+              <span>Events</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <button type="button" pRipple class="menu-item menu-parent" (click)="toggleSubmenu('management')">
+          <span class="menu-label"><i class="pi pi-briefcase"></i>Management</span>
+          <i class="pi pi-chevron-down chevron" [class.rotated]="expandedSubmenus['management']"></i>
+        </button>
+        <ul class="submenu" [class.hidden]="!expandedSubmenus['management']">
+          <li>
+            <a pRipple [routerLink]="['/management/information']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+              <i class="pi pi-info-circle"></i>
+              <span>Management Office</span>
+            </a>
+          </li>
+          <li>
+            <a pRipple [routerLink]="['/management/hoa-dues']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+              <i class="pi pi-wallet"></i>
+              <span>HOA Dues</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" pRipple class="menu-item menu-parent" (click)="toggleSubmenu('forms')">
+              <span class="menu-label">
+                <i class="pi pi-file-edit"></i>
+                Forms
+                <i *ngIf="!isLoggedIn" class="pi pi-lock lock-hint" title="Sign in required"></i>
+              </span>
+              <i class="pi pi-chevron-down chevron" [class.rotated]="expandedSubmenus['forms']"></i>
+            </button>
+            <ul class="submenu nested" [class.hidden]="!expandedSubmenus['forms']">
+              <li>
+                <a pRipple [routerLink]="['/management/forms/work-order']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-wrench"></i>
+                  <span>Work Order</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/management/forms/violation-report']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-exclamation-triangle"></i>
+                  <span>Violation Report</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/management/forms/resident-feedback']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-comments"></i>
+                  <span>Resident Feedback</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/management/forms/billing-inquiry']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-dollar"></i>
+                  <span>Billing Inquiry</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/management/forms/crime-report']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-shield"></i>
+                  <span>Crime Report</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/management/forms/arch-request']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-pencil"></i>
+                  <span>Architectural Request</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <button type="button" pRipple class="menu-item menu-parent" (click)="toggleSubmenu('governance')">
+          <span class="menu-label"><i class="pi pi-building"></i>Governance</span>
+          <i class="pi pi-chevron-down chevron" [class.rotated]="expandedSubmenus['governance']"></i>
+        </button>
+        <ul class="submenu" [class.hidden]="!expandedSubmenus['governance']">
+          <li>
+            <a pRipple [routerLink]="['/governance/board']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+              <i class="pi pi-users"></i>
+              <span>Board of Directors</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" pRipple class="menu-item menu-parent" (click)="toggleSubmenu('committees')">
+              <span class="menu-label"><i class="pi pi-sitemap"></i>Committees</span>
+              <i class="pi pi-chevron-down chevron" [class.rotated]="expandedSubmenus['committees']"></i>
+            </button>
+            <ul class="submenu nested" [class.hidden]="!expandedSubmenus['committees']">
+              <li>
+                <a pRipple [routerLink]="['/governance/committees/home']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-info-circle"></i>
+                  <span>Overview</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/governance/committees/landscape']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-sun"></i>
+                  <span>Landscape</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/governance/committees/welcome']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-users"></i>
+                  <span>Welcome</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/governance/committees/legal']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-hammer"></i>
+                  <span>Legal</span>
+                </a>
+              </li>
+              <li>
+                <a pRipple [routerLink]="['/governance/committees/violations-parking']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+                  <i class="pi pi-car"></i>
+                  <span>Parking &amp; Violations</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a pRipple [routerLink]="['/governance/documents']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+              <i class="pi pi-file"></i>
+              <span>Governing Documents</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="menu-divider"></li>
+
+      <li>
+        <button type="button" pRipple class="menu-item" (click)="goToAccount()">
+          <i class="pi pi-user"></i>
+          <span>{{ isLoggedIn ? 'My Unit & Account' : 'Sign In' }}</span>
+        </button>
+      </li>
+
+      <ng-container *ngIf="isAdmin">
+        <li class="menu-section-label">Admin Tools</li>
         <li>
-          <a pRipple [routerLink]="['/home']" class="menu-item" (click)="visible = false">
-            <i class="pi pi-home"></i>
-            <span>Home</span>
+          <a pRipple [routerLink]="['/admin']" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="menu-item" (click)="visible = false">
+            <i class="pi pi-shield"></i>
+            <span>Admin Dashboard</span>
           </a>
         </li>
-
         <li>
-          <div pRipple class="menu-item menu-parent" (click)="toggleSubmenu('news')">
-            <span>News and Events</span>
-            <i class="pi pi-chevron-down"></i>
-          </div>
-          <ul class="list-none p-0 m-0 submenu" [class.hidden]="!expandedSubmenus['news']">
-            <li>
-              <a pRipple [routerLink]="['/news/letter']" class="menu-item" (click)="visible = false">
-                <i class="pi pi-book"></i>
-                <span>Newsletter</span>
-              </a>
-            </li>
-            <li>
-              <a pRipple [routerLink]="['/news/events']" class="menu-item" (click)="visible = false">
-                <i class="pi pi-calendar"></i>
-                <span>Events</span>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <div pRipple class="menu-item menu-parent" (click)="toggleSubmenu('management')">
-            <span>Management</span>
-            <i class="pi pi-chevron-down"></i>
-          </div>
-          <ul class="list-none p-0 m-0 submenu" [class.hidden]="!expandedSubmenus['management']">
-            <li>
-              <a pRipple [routerLink]="['/management/information']" class="menu-item" (click)="visible = false">
-                <i class="pi pi-info-circle"></i>
-                <span>About</span>
-              </a>
-            </li>
-            <li>
-              <a pRipple [routerLink]="['/management/hoa-dues']" class="menu-item" (click)="visible = false">
-                <i class="pi pi-money-bill"></i>
-                <span>HOA Dues</span>
-              </a>
-            </li>
-            <li *ngIf="isLoggedIn">
-              <div pRipple class="menu-item menu-parent" (click)="toggleSubmenu('forms')">
-                <span> <i class="pi pi-receipt"></i>Forms</span>
-                <i class="pi pi-chevron-down"></i>
-              </div>
-              <ul class="list-none p-0 m-0 submenu" [class.hidden]="!expandedSubmenus['forms']">
-                <li>
-                  <a pRipple [routerLink]="['/management/forms/work-order']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-wrench"></i>
-                    <span>Work Order</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/management/forms/resident-feedback']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-comments"></i>
-                    <span>Resident Feedback</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/management/forms/billing-inquiry']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-dollar"></i>
-                    <span>Billing Inquiry</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/management/forms/violation-report']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-exclamation-triangle"></i>
-                    <span>Violation Report</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/management/forms/crime-report']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-shield"></i>
-                    <span>Crime Report</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/management/forms/arch-request']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-pencil"></i>
-                    <span>Architectural Request</span>
-                  </a>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <div pRipple class="menu-item menu-parent" (click)="toggleSubmenu('governance')">
-            <span>Governance</span>
-            <i class="pi pi-chevron-down"></i>
-          </div>
-          <ul class="list-none p-0 m-0 submenu" [class.hidden]="!expandedSubmenus['governance']">
-            <li>
-              <a pRipple [routerLink]="['/governance/board']" class="menu-item" (click)="visible = false">
-                <i class="pi pi-users"></i>
-                <span>Board of Directors</span>
-              </a>
-            </li>
-            <li>
-              <div pRipple class="menu-item menu-parent" (click)="toggleSubmenu('committees')">
-                <span>Committees</span>
-                <i class="pi pi-chevron-down"></i>
-              </div>
-              <ul class="list-none p-0 m-0 submenu" [class.hidden]="!expandedSubmenus['committees']">
-                <li>
-                  <a pRipple [routerLink]="['/governance/committees/landscape']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-sun"></i>
-                    <span>Landscape</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/governance/committees/welcome']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-users"></i>
-                    <span>Welcome</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/governance/committees/legal']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-hammer"></i>
-                    <span>Legal</span>
-                  </a>
-                </li>
-                <li>
-                  <a pRipple [routerLink]="['/governance/committees/violations-parking']" class="menu-item" (click)="visible = false">
-                    <i class="pi pi-car"></i>
-                    <span>Parking & Violations</span>
-                  </a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a pRipple [routerLink]="['/governance/documents']" class="menu-item" (click)="visible = false">
-                <i class="pi pi-file"></i>
-                <span>Governing Documents</span>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <li>
-          <a pRipple class="menu-item" (click)="goToAccount()">
-            <i class="pi pi-user"></i>
-            <span>My Account</span>
+          <a pRipple [routerLink]="['/admin/unit-search']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+            <i class="pi pi-search"></i>
+            <span>Unit Search</span>
           </a>
         </li>
-      </ul>
+        <li>
+          <a pRipple [routerLink]="['/admin/canvassing']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+            <i class="pi pi-check-square"></i>
+            <span>Canvassing</span>
+          </a>
+        </li>
+        <li>
+          <a pRipple [routerLink]="['/admin/super']" routerLinkActive="active" class="menu-item" (click)="visible = false">
+            <i class="pi pi-cog"></i>
+            <span>Super Admin</span>
+          </a>
+        </li>
+      </ng-container>
+    </ul>
+
+    <div class="drawer-footer" *ngIf="isLoggedIn">
+      <button type="button" class="drawer-signout-btn" (click)="logout()">
+        <i class="pi pi-sign-out"></i>
+        <span>Sign Out</span>
+      </button>
     </div>
   </div>
 </p-drawer>
 
-<p-toolbar>
-  <div class="p-toolbar-group-start">
-    <p-button icon="pi pi-bars" (click)="toggleDrawer()" severity="secondary"></p-button>
-    <p-button *ngIf="showBackToAdmin" icon="pi pi-angle-double-left" (click)="goBack()" severity="info" class="left-margin"></p-button>
-  </div>
-  <div class="p-toolbar-group-center">
-    <span>WST Owners Portal</span>
-  </div>
-  <div class="p-toolbar-group-end">
-    <p-button *ngIf="isLoggedIn" icon="pi pi-sign-out" (click)="logout()" severity="secondary"></p-button>
-    <p-button *ngIf="!isLoggedIn" icon="pi pi-sign-in" (click)="goToAccount()" severity="secondary"></p-button>
-  </div>
-</p-toolbar>
+<header class="mobile-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button
+        *ngIf="showBackButton; else menuBtn"
+        type="button"
+        class="header-icon-btn"
+        (click)="goBack()"
+        aria-label="Go back">
+        <i class="pi pi-arrow-left"></i>
+      </button>
+      <ng-template #menuBtn>
+        <button
+          type="button"
+          class="header-icon-btn"
+          (click)="toggleDrawer()"
+          aria-label="Open menu">
+          <i class="pi pi-bars"></i>
+        </button>
+      </ng-template>
+    </div>
 
-<div class="content-container">
+    <a class="header-brand" [routerLink]="['/home']">
+      <span class="brand-name">WST Owners Portal</span>
+    </a>
+
+    <div class="header-right">
+      <a
+        *ngIf="isAdmin"
+        class="header-admin-pill"
+        [routerLink]="['/admin']"
+        aria-label="Admin Dashboard">
+        <i class="pi pi-shield"></i>
+        <span>Admin</span>
+      </a>
+      <button
+        *ngIf="isLoggedIn"
+        type="button"
+        class="header-icon-btn"
+        (click)="logout()"
+        aria-label="Sign out"
+        title="Sign out">
+        <i class="pi pi-sign-out"></i>
+      </button>
+      <button
+        *ngIf="!isLoggedIn"
+        type="button"
+        class="header-signin-pill"
+        (click)="goToAccount()">
+        <i class="pi pi-sign-in"></i>
+        <span>Sign In</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="content-container app-main">
   <router-outlet></router-outlet>
-</div>
+</main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <div class="bottom-nav-inner">
+    <a class="bottom-tab" [routerLink]="['/home']" [class.active]="isTabActive('home')">
+      <i class="pi pi-home"></i>
+      <span>Home</span>
+    </a>
+
+    <button type="button" class="bottom-tab" (click)="goToReports()" [class.active]="isTabActive('report')">
+      <i class="pi pi-wrench"></i>
+      <span>Report</span>
+    </button>
+
+    <a class="bottom-tab" [routerLink]="['/news']" [class.active]="isTabActive('news')">
+      <i class="pi pi-calendar"></i>
+      <span>News</span>
+    </a>
+
+    <a class="bottom-tab" [routerLink]="['/governance']" [class.active]="isTabActive('hoa')">
+      <i class="pi pi-building"></i>
+      <span>HOA</span>
+    </a>
+
+    <button type="button" class="bottom-tab" (click)="goToAccount()" [class.active]="isTabActive('account')">
+      <i class="pi pi-user"></i>
+      <span>{{ isLoggedIn ? 'My Unit' : 'Sign In' }}</span>
+    </button>
+  </div>
+</nav>

@@ -1,28 +1,146 @@
-.card-content {
-  text-align: center;
-}
-
-p {
-  margin: 0 0 20px 0;
-}
-
-.buttons-container {
+.admin-page {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+
+.admin-header {
+  padding: 4px 2px;
+}
+
+.admin-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  max-width: 250px;
-  width: 100%;
-  margin: 0 auto;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--wst-accent-soft);
+  color: var(--wst-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  i {
+    font-size: 0.78rem;
+  }
 }
 
-.button-container {
-  margin-bottom: 10px;
+.admin-title {
+  margin: 8px 0 2px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--wst-text);
 }
 
-.divider {
-  margin: 16px auto;
-  border: 0;
-  border-top: 1px solid #ccc;
-  max-width: 250px;
+.admin-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--wst-text-muted);
+}
+
+.admin-list-card {
+  background: var(--wst-surface);
+  border: 1px solid var(--wst-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.super-card {
+  border-color: #f3d6c4;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--wst-text);
+  transition: background-color 0.14s ease;
+
+  & + .admin-row {
+    border-top: 1px solid #eef1f4;
+  }
+
+  &:active:not(.disabled) {
+    background-color: #f4f6f8;
+  }
+
+  &.disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+.admin-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+.icon-slate {
+  background: #edf1f2;
+  color: #374848;
+}
+
+.icon-teal {
+  background: #e8f4f6;
+  color: #0e7490;
+}
+
+.icon-indigo {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.icon-muted {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.icon-warn {
+  background: #fef3e8;
+  color: #c25e25;
+}
+
+.admin-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.admin-row-title {
+  font-size: 0.96rem;
+  font-weight: 650;
+  color: var(--wst-text);
+}
+
+.admin-row-sub {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--wst-text-muted);
+}
+
+.admin-chevron {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.soon-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 600;
 }

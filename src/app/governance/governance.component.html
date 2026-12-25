@@ -1,8 +1,20 @@
-<div class="menu-container">
-  <p-button (click)="toggleMenu($event)" icon="pi pi-ellipsis-v" label="Governance Menu" severity="secondary"></p-button>
-  <p-menu #menu [model]="items" [popup]="true"></p-menu>
+<div class="section-tabs-wrap">
+  <nav class="section-tabs segmented" aria-label="Governance sections">
+    <a class="section-tab" routerLink="/governance/board" routerLinkActive="active">
+      <i class="pi pi-users"></i>
+      <span>Board</span>
+    </a>
+    <a class="section-tab" routerLink="/governance/committees" routerLinkActive="active">
+      <i class="pi pi-sitemap"></i>
+      <span>Committees</span>
+    </a>
+    <a class="section-tab" routerLink="/governance/documents" routerLinkActive="active">
+      <i class="pi pi-file"></i>
+      <span>Documents</span>
+    </a>
+  </nav>
 </div>
-<hr class="divider" />
+
 <div class="router-outlet">
   <router-outlet></router-outlet>
 </div>

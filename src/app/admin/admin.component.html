@@ -1,33 +1,59 @@
-<div class="content-container">
-  <p-card>
-    <ng-template #title>Admin</ng-template>
-    <div class="card-content">
-      <div class="buttons-container">
-        <p-fluid>
-          <div class="button-container">
-            <p-button label="Unit Search" routerLink="/admin/unit-search"></p-button>
-          </div>
-          <div class="button-container">
-            <p-button label="Canvassing" routerLink="/admin/canvassing"></p-button>
-          </div>
-          <div class="button-container">
-            <p-button label="Election 2027" routerLink="/election-2027"></p-button>
-          </div>
-          <div class="button-container">
-            <p-button label="Parking" routerLink="/admin/parking" disabled="true"></p-button>
-          </div>
-        </p-fluid>
-      </div>
-
-      <hr class="divider" />
-
-      <div class="buttons-container">
-        <p-fluid>
-          <div class="button-container">
-            <p-button label="Super Admin" severity="warn" routerLink="/admin/super"></p-button>
-          </div>
-        </p-fluid>
-      </div>
+<div class="admin-page">
+  <div class="admin-header">
+    <div class="admin-badge">
+      <i class="pi pi-shield"></i>
+      <span>Admin Only</span>
     </div>
-  </p-card>
+    <h1 class="admin-title">Admin Dashboard</h1>
+    <p class="admin-sub">Manage units, owners, residents, and community tools.</p>
+  </div>
+
+  <div class="admin-list-card">
+    <a class="admin-row" routerLink="/admin/unit-search">
+      <span class="admin-icon icon-slate"><i class="pi pi-search"></i></span>
+      <div class="admin-copy">
+        <div class="admin-row-title">Unit Search</div>
+        <div class="admin-row-sub">View or edit any unit, owner, resident, or vehicle</div>
+      </div>
+      <i class="pi pi-chevron-right admin-chevron"></i>
+    </a>
+
+    <a class="admin-row" routerLink="/admin/canvassing">
+      <span class="admin-icon icon-teal"><i class="pi pi-check-square"></i></span>
+      <div class="admin-copy">
+        <div class="admin-row-title">Canvassing</div>
+        <div class="admin-row-sub">Upcoming election outreach tracker</div>
+      </div>
+      <i class="pi pi-chevron-right admin-chevron"></i>
+    </a>
+
+    <a class="admin-row" routerLink="/election-2027">
+      <span class="admin-icon icon-indigo"><i class="pi pi-megaphone"></i></span>
+      <div class="admin-copy">
+        <div class="admin-row-title">Election 2027</div>
+        <div class="admin-row-sub">View election information page</div>
+      </div>
+      <i class="pi pi-chevron-right admin-chevron"></i>
+    </a>
+
+    <div class="admin-row disabled" aria-disabled="true">
+      <span class="admin-icon icon-muted"><i class="pi pi-car"></i></span>
+      <div class="admin-copy">
+        <div class="admin-row-title">Parking</div>
+        <div class="admin-row-sub">Coming soon</div>
+      </div>
+      <span class="soon-pill">Disabled</span>
+    </div>
+  </div>
+
+  <div class="admin-list-card super-card">
+    <a class="admin-row" routerLink="/admin/super">
+      <span class="admin-icon icon-warn"><i class="pi pi-cog"></i></span>
+      <div class="admin-copy">
+        <div class="admin-row-title">Super Admin</div>
+        <div class="admin-row-sub">Advanced system utilities</div>
+      </div>
+      <i class="pi pi-chevron-right admin-chevron"></i>
+    </a>
+  </div>
 </div>

@@ -425,9 +425,9 @@ export const MyPreset = definePreset(Aura, {
                 },
                 primary: {
                     color: "{primary.600}",
-                    contrastColor: "#777777",
-                    hoverColor: "{primary.600}",
-                    activeColor: "{primary.700}"
+                    contrastColor: "#ffffff",
+                    hoverColor: "{primary.700}",
+                    activeColor: "{primary.800}"
                 },
                 highlight: {
                     background: "{primary.50}",
@@ -825,9 +825,9 @@ export const MyPreset = definePreset(Aura, {
                             borderColor: "{primary.color}",
                             hoverBorderColor: "{primary.hover.color}",
                             activeBorderColor: "{primary.active.color}",
-                            color: "{primary.100}",
-                            hoverColor: "{primary.400}",
-                            activeColor: "{primary.contrast.color}",
+                            color: "#ffffff",
+                            hoverColor: "#ffffff",
+                            activeColor: "#ffffff",
                             focusRing: {
                                 color: "{primary.color}",
                                 shadow: "none"
@@ -1052,21 +1052,21 @@ export const MyPreset = definePreset(Aura, {
         },
         card: {
             root: {
-                background: "{lime.300}",
-                borderRadius: "{border.radius.xl}",
+                background: "#ffffff",
+                borderRadius: "16px",
                 color: "{content.color}",
-                shadow: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)"
+                shadow: "0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04)"
             },
             body: {
                 padding: "1.25rem",
-                gap: "0.5rem"
+                gap: "0.75rem"
             },
             caption: {
-                gap: "0.5rem"
+                gap: "0.35rem"
             },
             title: {
-                fontSize: "1.25rem",
-                fontWeight: "450"
+                fontSize: "1.2rem",
+                fontWeight: "650"
             },
             subtitle: {
                 color: "{text.muted.color}"
@@ -3147,10 +3147,10 @@ export const MyPreset = definePreset(Aura, {
         },
         toolbar: {
             root: {
-                background: "{primary.600}",
-                borderColor: "{content.border.color}",
-                borderRadius: "{content.border.radius}",
-                color: "{slate.100}",
+                background: "#374848",
+                borderColor: "transparent",
+                borderRadius: "0",
+                color: "#ffffff",
                 gap: "0.5rem",
                 padding: "0.75rem"
             }

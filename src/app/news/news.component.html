@@ -1,8 +1,16 @@
-<div class="menu-container">
-  <p-button (click)="toggleMenu($event)" icon="pi pi-ellipsis-v" label="News Menu" severity="secondary"></p-button>
-  <p-menu #menu [model]="items" [popup]="true"></p-menu>
+<div class="section-tabs-wrap">
+  <nav class="section-tabs segmented" aria-label="News sections">
+    <a class="section-tab" routerLink="/news/letter" routerLinkActive="active">
+      <i class="pi pi-book"></i>
+      <span>Newsletter</span>
+    </a>
+    <a class="section-tab" routerLink="/news/events" routerLinkActive="active">
+      <i class="pi pi-calendar"></i>
+      <span>Events</span>
+    </a>
+  </nav>
 </div>
-<hr class="divider" />
+
 <div class="router-outlet">
   <router-outlet></router-outlet>
 </div>
