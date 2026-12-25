@@ -71,7 +71,6 @@ export const routes: Routes = [
           { path: "hoa-dues", component: HoaDuesComponent, title: "HOA Dues" },
           {
             path: "forms",
-            canActivate: [authGuard],
             loadComponent: () =>
               import("./forms/forms-list/forms-list.component").then(
                 (m) => m.FormsListComponent
@@ -80,7 +79,6 @@ export const routes: Routes = [
               { path: "", redirectTo: "work-order", pathMatch: "full" },
               {
                 path: "work-order",
-                canActivate: [authGuard],
                 loadComponent: () =>
                   import("./forms/work-order/work-order.component").then(
                     (m) => m.WorkOrderComponent
@@ -89,7 +87,6 @@ export const routes: Routes = [
               },
               {
                 path: "violation-report",
-                canActivate: [authGuard],
                 loadComponent: () =>
                   import(
                     "./forms/violation-report/violation-report.component"
@@ -98,7 +95,6 @@ export const routes: Routes = [
               },
               {
                 path: "crime-report",
-                canActivate: [authGuard],
                 loadComponent: () =>
                   import("./forms/crime-report/crime-report.component").then(
                     (m) => m.CrimeReportComponent
@@ -107,7 +103,6 @@ export const routes: Routes = [
               },
               {
                 path: "arch-request",
-                canActivate: [authGuard],
                 loadComponent: () =>
                   import("./forms/arch-request/arch-request.component").then(
                     (m) => m.ArchRequestComponent
@@ -116,7 +111,6 @@ export const routes: Routes = [
               },
               {
                 path: "billing-inquiry",
-                canActivate: [authGuard],
                 loadComponent: () =>
                   import(
                     "./forms/billing-inquiry/billing-inquiry.component"
@@ -125,7 +119,6 @@ export const routes: Routes = [
               },
               {
                 path: "resident-feedback",
-                canActivate: [authGuard],
                 loadComponent: () =>
                   import(
                     "./forms/resident-feedback/resident-feedback.component"
@@ -207,7 +200,7 @@ export const routes: Routes = [
         component: PasswordResetComponent,
         resolve: { fragment: preserveFragmentResolver },
       },
-      { path: "units", component: UnitsComponent, canActivate: [authGuard] },
+      { path: "units", component: UnitsComponent },
       {
         path: "edit-resident/:id",
         component: EditResidentComponent,

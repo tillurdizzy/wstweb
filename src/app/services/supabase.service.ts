@@ -128,18 +128,22 @@ export class SupabaseService implements OnDestroy {
   }
 
   async isAdmin(): Promise<boolean> {
-    const { data: user } = await this.getUser();
-    if (!user?.user) return false;
-    const { data, error } = await this.client
-      .from('owners')
-      .select('is_admin')
-      .eq('uuid', user.user.id)
-      .single();
-    if (error) {
-      console.error('Error checking admin status:', (error as PostgrestError).message);
+    try {
+      const { data: user } = await this.getUser();
+      if (!user?.user) return false;
+      const { data, error } = await this.client
+        .from('owners')
+        .select('is_admin')
+        .eq('uuid', user.user.id)
+        .single();
+      if (error) {
+        console.error('Error checking admin status:', (error as PostgrestError).message);
+        return false;
+      }
+      return data?.is_admin || false;
+    } catch {
       return false;
     }
-    return data?.is_admin || false;
   }
 
   async uploadFile(bucket: string, fileName: string, file: File) {

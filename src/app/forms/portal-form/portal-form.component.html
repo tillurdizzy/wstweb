@@ -1,0 +1,174 @@
+<section class="portal-form-card">
+  <header class="form-head">
+    <h1 class="form-title">{{ title }}</h1>
+    <p class="form-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  </header>
+
+  <div class="demo-preview-banner" *ngIf="isDemo; else regularAdvisory">
+    <div class="demo-banner-head">
+      <span class="demo-pill">Demo Preview</span>
+      <span>Not the Official HOA Site Yet</span>
+    </div>
+    <p class="demo-banner-text">
+      Feel free to try out this form and test taking or attaching a photo! Submissions are disabled in Demo Mode until this portal is adopted by the Association and you sign in.
+    </p>
+    <div class="demo-banner-actions">
+      <a class="demo-cta-btn primary" routerLink="/login">
+        <i class="pi pi-sign-in"></i>
+        Sign In
+      </a>
+      <a class="demo-cta-btn whatsapp" routerLink="/whatsapp">
+        <i class="pi pi-comments"></i>
+        Join WST WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <ng-template #regularAdvisory>
+    <div class="advisory-banner" *ngIf="advisoryText">
+      <i class="pi pi-info-circle"></i>
+      <span>{{ advisoryText }}</span>
+    </div>
+  </ng-template>
+
+  <!-- Compact Submitting-As Summary -->
+  <div class="owner-summary" *ngIf="!loadingUser; else loadingOwner">
+    <div class="owner-summary-row">
+      <div class="owner-avatar">
+        <i class="pi pi-user"></i>
+      </div>
+      <div class="owner-meta">
+        <div class="owner-name">
+          {{ ownerName }}
+          <span class="unit-chip" *ngIf="selectedUnit && units.length <= 1">Unit {{ selectedUnit }}</span>
+        </div>
+        <div class="owner-contact" *ngIf="ownerPhone || ownerEmail">
+          <span *ngIf="ownerPhone">{{ ownerPhone }}</span>
+          <span *ngIf="ownerPhone && ownerEmail"> &middot; </span>
+          <span *ngIf="ownerEmail">{{ ownerEmail }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-picker" *ngIf="units.length > 1">
+      <label for="unitSelect">Unit</label>
+      <p-select
+        inputId="unitSelect"
+        [options]="units"
+        optionLabel="label"
+        optionValue="value"
+        [(ngModel)]="selectedUnit"
+        placeholder="Select your unit"
+        [style]="{ width: '100%' }">
+      </p-select>
+    </div>
+  </div>
+
+  <ng-template #loadingOwner>
+    <div class="owner-summary skeleton">Loading your account details...</div>
+  </ng-template>
+
+  <!-- Main Form Inputs -->
+  <form class="portal-form-body" (ngSubmit)="submit()">
+    <div class="field">
+      <label class="field-label" for="formDescription">{{ descriptionLabel }}</label>
+      <textarea
+        pTextarea
+        id="formDescription"
+        name="description"
+        [(ngModel)]="description"
+        (blur)="descriptionTouched = true"
+        [placeholder]="descriptionPlaceholder"
+        rows="5"
+        [autoResize]="true"
+        class="desc-input"
+        required>
+      </textarea>
+      <small class="field-error" *ngIf="descriptionTouched && !description.trim()">
+        Please enter a description before submitting.
+      </small>
+    </div>
+
+    <!-- Cross-Platform Mobile Photo Picker (Camera + Library) with Preview -->
+    <div class="field" *ngIf="allowPhoto">
+      <span class="field-label">Photo (optional)</span>
+
+      <input
+        #cameraFile
+        type="file"
+        accept="image/*"
+        capture="environment"
+        (change)="onPhotoSelected($event)"
+        hidden />
+      <input
+        #photoFile
+        type="file"
+        accept="image/*"
+        (change)="onPhotoSelected($event)"
+        hidden />
+
+      <div class="photo-actions" *ngIf="!photoPreviewUrl">
+        <button
+          type="button"
+          class="photo-btn primary-outline"
+          (click)="openCameraPicker()"
+          [disabled]="compressingPhoto || submitting">
+          <i class="pi pi-camera"></i>
+          <span>Take Photo</span>
+        </button>
+        <button
+          type="button"
+          class="photo-btn"
+          (click)="openGalleryPicker()"
+          [disabled]="compressingPhoto || submitting">
+          <i class="pi pi-image"></i>
+          <span>Photo Library</span>
+        </button>
+      </div>
+
+      <div class="photo-status" *ngIf="compressingPhoto">
+        <i class="pi pi-spin pi-spinner"></i>
+        <span>Optimizing photo for mobile upload...</span>
+      </div>
+
+      <div class="photo-preview-card" *ngIf="photoPreviewUrl">
+        <img [src]="photoPreviewUrl" alt="Selected photo preview" class="photo-preview-img" />
+        <div class="photo-preview-bar">
+          <span class="photo-meta">
+            <i class="pi pi-check-circle"></i>
+            Ready ({{ photoSizeLabel }})
+          </span>
+          <div class="photo-preview-btns">
+            <button type="button" class="photo-link-btn" (click)="openGalleryPicker()" [disabled]="submitting">
+              Change
+            </button>
+            <button type="button" class="photo-link-btn danger" (click)="removePhoto()" [disabled]="submitting">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit / Cancel Actions -->
+    <div class="form-actions">
+      <p-button
+        type="submit"
+        [label]="isDemo ? 'Try Submit (Demo Preview)' : (submitting ? 'Submitting...' : 'Submit')"
+        [icon]="submitting ? 'pi pi-spin pi-spinner' : (isDemo ? 'pi pi-eye' : 'pi pi-send')"
+        [disabled]="(!isDemo && submitDisabled) || submitting || compressingPhoto"
+        [style]="{ width: '100%' }"
+        styleClass="submit-btn">
+      </p-button>
+
+      <p-button
+        type="button"
+        label="Cancel"
+        severity="secondary"
+        (onClick)="cancel()"
+        [disabled]="submitting"
+        [style]="{ width: '100%' }">
+      </p-button>
+    </div>
+  </form>
+</section>

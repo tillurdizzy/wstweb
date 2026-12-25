@@ -59,7 +59,11 @@ export class HomeComponent implements OnInit {
   }
 
   goToAccount() {
-    this.router.navigate([this.isLoggedIn ? '/units' : '/login']);
+    this.router.navigate(['/units']);
+  }
+
+  goToLogin() {
+    this.router.navigate(['/login']);
   }
 
   goToForm(path: string) {

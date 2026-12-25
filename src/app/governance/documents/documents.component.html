@@ -2,22 +2,57 @@
   <p-card>
     <ng-template #title>Governing Documents</ng-template>
     <div class="card-content">
+      <p class="docs-intro">
+        Tap any document to open it fullscreen in your phone's PDF viewer or preview it below.
+      </p>
+
       <div class="doc-list">
         <div class="doc-block" *ngFor="let doc of docs">
-          <button type="button" class="doc-title" (click)="toggleDoc(doc)">
-            {{ doc.title }}
+          <button type="button" class="doc-row" (click)="toggleDoc(doc)">
+            <span class="doc-icon">
+              <i [class]="doc.sections ? 'pi pi-book' : 'pi pi-file-pdf'"></i>
+            </span>
+            <span class="doc-title-text">{{ doc.title }}</span>
+            <i class="pi pi-chevron-down doc-chevron" [class.rotated]="openDocId === doc.id"></i>
           </button>
 
-          <div class="pdf-wrap" *ngIf="openDocId === doc.id && doc.pdf && !doc.sections">
-            <iframe [src]="doc.pdf | safeUrl" [title]="doc.title"></iframe>
+          <div class="doc-panel" *ngIf="openDocId === doc.id && doc.pdf && !doc.sections">
+            <div class="doc-actions">
+              <a class="doc-btn primary" [href]="doc.pdf" target="_blank" rel="noopener noreferrer">
+                <i class="pi pi-external-link"></i>
+                <span>Open Fullscreen PDF</span>
+              </a>
+              <a class="doc-btn secondary" [href]="doc.pdf" download>
+                <i class="pi pi-download"></i>
+                <span>Download</span>
+              </a>
+            </div>
+            <div class="pdf-wrap">
+              <iframe [src]="doc.pdf | safeUrl" [title]="doc.title"></iframe>
+            </div>
           </div>
 
           <div class="toc" *ngIf="openDocId === doc.id && doc.sections">
             <div class="toc-item" *ngFor="let section of doc.sections">
-              <button type="button" class="toc-link" (click)="toggleSection(section.id)">
-                {{ section.title }}
-              </button>
+              <div class="toc-row">
+                <button type="button" class="toc-link" (click)="toggleSection(section.id)">
+                  {{ section.title }}
+                </button>
+                <a class="toc-open-btn" [href]="section.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open PDF fullscreen" title="Open fullscreen PDF">
+                  <i class="pi pi-external-link"></i>
+                </a>
+              </div>
               <div class="pdf-wrap" *ngIf="openSectionId === section.id">
+                <div class="doc-actions compact">
+                  <a class="doc-btn primary" [href]="section.pdf" target="_blank" rel="noopener noreferrer">
+                    <i class="pi pi-external-link"></i>
+                    <span>Open Fullscreen PDF</span>
+                  </a>
+                  <a class="doc-btn secondary" [href]="section.pdf" download>
+                    <i class="pi pi-download"></i>
+                    <span>Download</span>
+                  </a>
+                </div>
                 <iframe [src]="section.pdf | safeUrl" [title]="section.title"></iframe>
               </div>
             </div>

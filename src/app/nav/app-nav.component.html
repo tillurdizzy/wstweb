@@ -72,7 +72,7 @@
               <span class="menu-label">
                 <i class="pi pi-file-edit"></i>
                 Forms
-                <i *ngIf="!isLoggedIn" class="pi pi-lock lock-hint" title="Sign in required"></i>
+                <span *ngIf="!isLoggedIn" class="demo-nav-chip">Demo</span>
               </span>
               <i class="pi pi-chevron-down chevron" [class.rotated]="expandedSubmenus['forms']"></i>
             </button>
@@ -182,7 +182,14 @@
       <li>
         <button type="button" pRipple class="menu-item" (click)="goToAccount()">
           <i class="pi pi-user"></i>
-          <span>{{ isLoggedIn ? 'My Unit & Account' : 'Sign In' }}</span>
+          <span>{{ isLoggedIn ? 'My Unit & Account' : 'My Unit (Demo Preview)' }}</span>
+        </button>
+      </li>
+
+      <li *ngIf="!isLoggedIn">
+        <button type="button" pRipple class="menu-item" (click)="goToLogin()">
+          <i class="pi pi-sign-in"></i>
+          <span>Sign In</span>
         </button>
       </li>
 
@@ -272,13 +279,15 @@
         *ngIf="!isLoggedIn"
         type="button"
         class="header-signin-pill"
-        (click)="goToAccount()">
+        (click)="goToLogin()">
         <i class="pi pi-sign-in"></i>
         <span>Sign In</span>
       </button>
     </div>
   </div>
 </header>
+
+<p-toast position="top-center" [breakpoints]="{ '640px': { width: '92vw', left: '4vw', right: '4vw' } }"></p-toast>
 
 <main class="content-container app-main">
   <router-outlet></router-outlet>
@@ -308,7 +317,7 @@
 
     <button type="button" class="bottom-tab" (click)="goToAccount()" [class.active]="isTabActive('account')">
       <i class="pi pi-user"></i>
-      <span>{{ isLoggedIn ? 'My Unit' : 'Sign In' }}</span>
+      <span>My Unit</span>
     </button>
   </div>
 </nav>

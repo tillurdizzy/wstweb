@@ -3,6 +3,7 @@ import { Router, RouterModule, NavigationEnd, RouterOutlet } from '@angular/rout
 import { SupabaseService } from '../services/supabase.service';
 import { DrawerModule } from 'primeng/drawer';
 import { RippleModule } from 'primeng/ripple';
+import { ToastModule } from 'primeng/toast';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-app-nav',
   standalone: true,
-  imports: [RouterModule, DrawerModule, RippleModule, CommonModule, RouterOutlet],
+  imports: [RouterModule, DrawerModule, RippleModule, ToastModule, CommonModule, RouterOutlet],
   templateUrl: './app-nav.component.html',
   styleUrls: ['./app-nav.component.scss'],
 })
@@ -120,7 +121,12 @@ export class AppNavComponent implements OnInit, OnDestroy {
 
   goToAccount() {
     this.visible = false;
-    this.router.navigate([this.isLoggedIn ? '/units' : '/login']);
+    this.router.navigate(['/units']);
+  }
+
+  goToLogin() {
+    this.visible = false;
+    this.router.navigate(['/login']);
   }
 
   goToReports() {

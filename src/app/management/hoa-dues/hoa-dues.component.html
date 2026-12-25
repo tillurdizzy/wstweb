@@ -1,16 +1,24 @@
-<!-- hoa-dues.component.html -->
 <div class="content-container">
   <p-card>
     <ng-template #title>How to Pay Your HOA Dues</ng-template>
     <div class="card-content">
-      <p>
-        The easiest way to pay your dues is to make Zelle payments to our account. Our account is
-identified by our email address, that is 
+      <p class="dues-intro">
+        The easiest way to pay your monthly HOA dues is by sending a <strong>Zelle</strong> payment directly through your banking app using the email address below:
       </p>
-      <p>
-        <strong>westburysquaretx&#64;gmail.com</strong>      </p>
 
+      <div class="zelle-box">
+        <div class="zelle-label">Zelle Recipient Email</div>
+        <div class="zelle-email">{{ zelleEmail }}</div>
+        <button type="button" class="copy-btn" [class.copied]="copied" (click)="copyZelleEmail()">
+          <i [class]="copied ? 'pi pi-check' : 'pi pi-copy'"></i>
+          <span>{{ copied ? 'Copied to Clipboard!' : 'Copy Zelle Email' }}</span>
+        </button>
+      </div>
 
+      <p class="dues-tip">
+        <i class="pi pi-info-circle"></i>
+        <span>Tip: Include your <strong>Unit #</strong> in the Zelle memo field so your payment is credited quickly.</span>
+      </p>
     </div>
   </p-card>
 </div>

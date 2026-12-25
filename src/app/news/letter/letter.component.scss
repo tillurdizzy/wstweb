@@ -1,10 +1,61 @@
+.pdf-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+
+  &.primary {
+    background: var(--wst-primary);
+    color: #fff;
+  }
+
+  &.secondary {
+    background: var(--wst-primary-soft);
+    color: var(--wst-primary);
+    border: 1px solid var(--wst-border);
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.pdf-hint {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  color: var(--wst-text-muted);
+}
+
 .pdf-container {
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 1px solid var(--wst-border);
+  border-radius: 12px;
   overflow: hidden;
+  background: #f8fafc;
 }
 
 iframe {
+  display: block;
   border: none;
+}
+
+.status-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  color: var(--wst-text-muted);
+  font-size: 0.9rem;
 }

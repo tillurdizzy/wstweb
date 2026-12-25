@@ -13,19 +13,24 @@ import { SafeUrlPipe } from '../../pipes/safe-url.pipe';
 })
 export class LetterComponent implements OnInit {
   pdfPath: string | null = null;
+  loading = true;
 
   private supabaseService = inject(SupabaseService);
 
   async ngOnInit() {
-    const { data, error } = await this.supabaseService.client
-      .from('newsletters')
-      .select('id, pdf_path')
-      .order('id', { ascending: false })
-      .limit(1);
-    if (error) {
-      console.error('Error fetching latest newsletter:', error.message);
-    } else if (data && data.length > 0) {
-      this.pdfPath = data[0].pdf_path;
+    try {
+      const { data, error } = await this.supabaseService.client
+        .from('newsletters')
+        .select('id, pdf_path')
+        .order('id', { ascending: false })
+        .limit(1);
+      if (error) {
+        console.error('Error fetching latest newsletter:', error.message);
+      } else if (data && data.length > 0) {
+        this.pdfPath = data[0].pdf_path;
+      }
+    } finally {
+      this.loading = false;
     }
   }
 }

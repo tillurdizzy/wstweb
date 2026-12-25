@@ -22,11 +22,37 @@
       <p class="hero-subtitle">
         Community updates, HOA resources, and owner services in one place.
       </p>
-      <button type="button" class="hero-cta" (click)="goToAccount()">
-        <i class="pi pi-sign-in"></i>
-        <span>Sign In to Your Unit</span>
-      </button>
+      <div class="hero-cta-row">
+        <button type="button" class="hero-cta" (click)="goToLogin()">
+          <i class="pi pi-sign-in"></i>
+          <span>Owner Sign In</span>
+        </button>
+        <button type="button" class="hero-cta secondary" (click)="goToAccount()">
+          <i class="pi pi-eye"></i>
+          <span>Preview Demo</span>
+        </button>
+      </div>
     </ng-template>
+  </section>
+
+  <!-- Clear Unofficial-Site Community Preview Notice -->
+  <section class="unofficial-notice" role="note">
+    <div class="notice-head">
+      <i class="pi pi-info-circle"></i>
+      <span>Community Preview &mdash; Not the Official HOA Website</span>
+    </div>
+    <p class="notice-body">
+      This portal was built by Westbury Square owners as a working preview of what our community site can be. It is <strong>not yet the official Association website</strong>.
+      <ng-container *ngIf="!isLoggedIn">
+        Tap <strong>My Unit</strong> or any <strong>Form</strong> below to explore a sample demo—and join our WhatsApp group to stay in the loop as we prepare to bring this live!
+      </ng-container>
+    </p>
+    <div class="notice-actions" *ngIf="!isLoggedIn">
+      <a class="notice-link" [routerLink]="['/whatsapp']">
+        <i class="pi pi-comments"></i>
+        Join WST WhatsApp Group
+      </a>
+    </div>
   </section>
 
   <!-- Primary Quick Actions (2-column mobile tile grid) -->
@@ -62,7 +88,7 @@
           <i class="pi pi-car"></i>
         </span>
         <span class="tile-title">My Unit</span>
-        <span class="tile-sub">Residents &amp; cars</span>
+        <span class="tile-sub">{{ isLoggedIn ? 'Residents & cars' : 'Preview demo' }}</span>
       </button>
     </div>
   </section>

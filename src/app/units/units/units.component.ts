@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { SelectModule } from 'primeng/select';
@@ -6,6 +6,7 @@ import { ButtonModule } from 'primeng/button';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MessageModule } from 'primeng/message';
+import { MessageService } from 'primeng/api';
 import { SupabaseService } from '../../services/supabase.service';
 import { UnitService } from '../../services/unit.service';
 import { ActivatedRoute } from '@angular/router';
@@ -36,13 +37,15 @@ export class UnitsComponent implements OnInit, OnChanges {
   residents: any[] = [];
   vehicles: any[] = [];
   owner: any = null;
-  ownerOccupied: boolean = false;
-  isAdmin: boolean = false;
-  ownerConfirmed: boolean = false;
-  ownerHasAuth: boolean = false;
+  ownerOccupied = false;
+  isAdmin = false;
+  isDemo = false;
+  ownerConfirmed = false;
+  ownerHasAuth = false;
   residentsStatus: 'green' | 'red' | 'yellow' = 'red';
   vehiclesStatus: 'green' | 'red' | 'yellow' = 'red';
   private ready = false;
+  private messageService = inject(MessageService);
 
   constructor(
     private supabaseService: SupabaseService,
@@ -51,7 +54,11 @@ export class UnitsComponent implements OnInit, OnChanges {
   ) {}
 
   async ngOnInit() {
-    this.isAdmin = await this.supabaseService.isAdmin();
+    try {
+      this.isAdmin = await this.supabaseService.isAdmin();
+    } catch {
+      this.isAdmin = false;
+    }
     this.ready = true;
     await this.load();
   }
@@ -63,14 +70,83 @@ export class UnitsComponent implements OnInit, OnChanges {
     }
   }
 
+  private loadDemoData() {
+    this.isDemo = true;
+    this.isAdmin = false;
+    this.owner = {
+      owner_id: 'demo-owner',
+      firstname: 'Alex',
+      lastname: 'Rivera (Sample)',
+      cell: '(713) 555-0142',
+      email: 'sample.owner@example.com',
+      data_confirmed: true,
+    };
+    this.units = [{ unit: 101, owner_occupied: true }];
+    this.selectedUnit = 101;
+    this.ownerOccupied = true;
+    this.residents = [
+      {
+        id: 'demo-res-1',
+        firstname: 'Jordan',
+        lastname: 'Rivera',
+        cell: '(713) 555-0198',
+        email: 'jordan.sample@example.com',
+        data_confirmed: true,
+      },
+    ];
+    this.vehicles = [
+      {
+        id: 'demo-veh-1',
+        make: 'Toyota',
+        model: 'Camry',
+        color: 'Silver',
+        tag: 'TX-DEMO1',
+        data_confirmed: true,
+      },
+      {
+        id: 'demo-veh-2',
+        make: 'Honda',
+        model: 'CR-V',
+        color: 'Blue',
+        tag: 'TX-DEMO2',
+        data_confirmed: true,
+      },
+    ];
+  }
+
+  showDemoActionNotice(actionLabel: string) {
+    this.messageService.add({
+      severity: 'info',
+      summary: 'Demo Preview',
+      detail: `Sign in to ${actionLabel}. Right now you are viewing sample data.`,
+    });
+  }
+
+  telHref(phone: string | null | undefined): string {
+    if (!phone) return '';
+    return 'tel:' + phone.replace(/[^\d+]/g, '');
+  }
+
   private async load() {
     const unitParam = this.unitInput != null
       ? String(this.unitInput)
       : this.route.snapshot.queryParamMap.get('unit');
     const ownerIdParam = this.ownerIdInput || this.route.snapshot.queryParamMap.get('ownerId');
-    const { data: user } = await this.supabaseService.getUser();
 
-    if (!user?.user) return;
+    let user: any = null;
+    try {
+      const res = await this.supabaseService.getUser();
+      user = res.data?.user ?? null;
+    } catch {
+      user = null;
+    }
+
+    if (!user) {
+      this.loadDemoData();
+      return;
+    }
+
+    this.isDemo = false;
     let ownerId: string | null = null;
 
     if (unitParam && this.isAdmin && !ownerIdParam) {
@@ -89,7 +165,7 @@ export class UnitsComponent implements OnInit, OnChanges {
       const { data: ownerRow } = await this.supabaseService.client
         .from('owners')
         .select('owner_id')
-        .eq('uuid', user.user.id)
+        .eq('uuid', user.id)
         .single();
       ownerId = ownerRow?.owner_id || null;
     }
@@ -168,7 +244,7 @@ export class UnitsComponent implements OnInit, OnChanges {
   }
 
   async onOccupiedChange(checked: boolean) {
-    if (this.selectedUnit == null) return;
+    if (this.isDemo || this.selectedUnit == null) return;
     const previous = this.ownerOccupied;
     this.ownerOccupied = checked;
 

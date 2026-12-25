@@ -3,14 +3,10 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { ActivatedRoute, Router } from '@angular/router';
 import { SupabaseService } from '../services/supabase.service';
 import { CommonModule } from '@angular/common';
-import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
-import { FloatLabelModule } from 'primeng/floatlabel';
 import { ButtonModule } from 'primeng/button';
 import { PasswordModule } from 'primeng/password';
-import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
-import { FluidModule } from 'primeng/fluid';
 
 const TEMP_PASSWORD = '123456';
 
@@ -20,21 +16,17 @@ const TEMP_PASSWORD = '123456';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    CardModule,
     InputTextModule,
     ButtonModule,
     PasswordModule,
-    ToastModule,
-    FloatLabelModule,
-    FluidModule
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
-  providers: [MessageService],
 })
 export class LoginComponent {
   loginForm: FormGroup;
   loading = false;
+  resetting = false;
 
   constructor(
     private fb: FormBuilder,
@@ -50,16 +42,24 @@ export class LoginComponent {
   }
 
   async onSubmit() {
-    if (this.loginForm.invalid) return;
+    if (this.loginForm.invalid || this.loading) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
 
     this.loading = true;
-    const { email, password } = this.loginForm.value;
+    const email = (this.loginForm.value.email || '').trim();
+    const password = this.loginForm.value.password || '';
 
     try {
       const { data, error } = await this.supabaseService.signInWithPassword({ email, password });
       this.loading = false;
       if (error) {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.message ?? 'An unknown error occurred' });
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Sign In Failed',
+          detail: error.message ?? 'Invalid email or password.',
+        });
       } else if (data.user) {
         if (password === TEMP_PASSWORD) {
           this.router.navigate(['/password-reset'], { queryParams: { force: '1' } });
@@ -75,26 +75,52 @@ export class LoginComponent {
       }
     } catch (error) {
       this.loading = false;
-      this.messageService.add({ severity: 'error', summary: 'Error', detail: (error as Error).message ?? 'An unknown error occurred' });
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Sign In Failed',
+        detail: (error as Error).message ?? 'Unable to sign in right now.',
+      });
     }
   }
 
   async resetPassword() {
-    const email = this.loginForm.get('email')?.value;
-    if (!email || this.loginForm.get('email')?.hasError('email')) {
-      this.messageService.add({ severity: 'warn', summary: 'Warning', detail: 'Please enter a valid email first' });
+    const emailControl = this.loginForm.get('email');
+    emailControl?.markAsTouched();
+    const email = (emailControl?.value || '').trim();
+
+    if (!email || emailControl?.hasError('email')) {
+      this.messageService.add({
+        severity: 'warn',
+        summary: 'Enter Your Email',
+        detail: 'Enter a valid email address above, then tap Forgot / Reset Password.',
+      });
       return;
     }
 
+    this.resetting = true;
     try {
       const { error } = await this.supabaseService.resetPasswordForEmail(email);
       if (error) {
-        this.messageService.add({ severity: 'error', summary: 'Error', detail: error.message ?? 'An unknown error occurred' });
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Reset Failed',
+          detail: error.message ?? 'Could not send reset email.',
+        });
       } else {
-        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Check your email for a password reset link!' });
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Check Your Email',
+          detail: 'We sent a password reset link to your email address.',
+        });
       }
     } catch (error) {
-      this.messageService.add({ severity: 'error', summary: 'Error', detail: (error as Error).message ?? 'An unknown error occurred' });
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Reset Failed',
+        detail: (error as Error).message ?? 'Could not send reset email.',
+      });
+    } finally {
+      this.resetting = false;
     }
   }
 }

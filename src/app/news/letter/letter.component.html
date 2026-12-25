@@ -2,10 +2,34 @@
   <p-card>
     <ng-template #title>Latest Newsletter</ng-template>
     <div class="card-content">
-      <div *ngIf="pdfPath" class="pdf-container">
-        <iframe [src]="pdfPath | safeUrl" width="100%" height="600px" type="application/pdf"></iframe>
+      <div *ngIf="loading" class="status-msg">
+        <i class="pi pi-spin pi-spinner"></i>
+        <span>Loading latest newsletter...</span>
       </div>
-      <p *ngIf="!pdfPath">No newsletter available at this time.</p>
+
+      <ng-container *ngIf="!loading && pdfPath">
+        <div class="pdf-actions">
+          <a class="pdf-btn primary" [href]="pdfPath" target="_blank" rel="noopener noreferrer">
+            <i class="pi pi-external-link"></i>
+            <span>Open Fullscreen PDF</span>
+          </a>
+          <a class="pdf-btn secondary" [href]="pdfPath" download>
+            <i class="pi pi-download"></i>
+            <span>Download</span>
+          </a>
+        </div>
+        <p class="pdf-hint">
+          On mobile, tap <strong>Open Fullscreen PDF</strong> for smooth scrolling and pinch-to-zoom.
+        </p>
+
+        <div class="pdf-container">
+          <iframe [src]="pdfPath | safeUrl" title="Latest WST Newsletter" width="100%" height="520"></iframe>
+        </div>
+      </ng-container>
+
+      <p *ngIf="!loading && !pdfPath" class="status-msg">
+        No newsletter available at this time.
+      </p>
     </div>
   </p-card>
-</div><p>letter works!</p>
+</div>

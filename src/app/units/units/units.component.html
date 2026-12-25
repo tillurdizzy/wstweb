@@ -1,6 +1,31 @@
 <div class="content-container">
+  <div class="demo-preview-banner" *ngIf="isDemo">
+    <div class="demo-banner-head">
+      <span class="demo-pill">Demo Preview</span>
+      <span>Sample Unit &mdash; Not Official HOA Site</span>
+    </div>
+    <p class="demo-banner-text">
+      You're viewing fictional sample data so you can see how the Owners Portal works. This is <strong>not yet the official Association website</strong>. Once adopted and you have an account, you'll be able to manage your own unit's residents, tenants, and vehicles right here!
+    </p>
+    <div class="demo-banner-actions">
+      <a class="demo-cta-btn primary" routerLink="/login">
+        <i class="pi pi-sign-in"></i>
+        Sign In
+      </a>
+      <a class="demo-cta-btn whatsapp" routerLink="/whatsapp">
+        <i class="pi pi-comments"></i>
+        Join WST WhatsApp
+      </a>
+    </div>
+  </div>
+
   <p-card>
-    <ng-template #title>Unit {{ selectedUnit }}</ng-template>
+    <ng-template #title>
+      <div class="unit-card-title">
+        <span>Unit {{ selectedUnit }}</span>
+        <span class="sample-tag" *ngIf="isDemo">Sample</span>
+      </div>
+    </ng-template>
     <div class="card-content">
       <p-fluid *ngIf="units.length > 1" class="unit-selector">
         <p-select [options]="units" optionLabel="unit" optionValue="unit" [(ngModel)]="selectedUnit" (onChange)="onUnitChange($event)" placeholder="Select Unit" [showClear]="true">
@@ -21,12 +46,26 @@
             <i *ngIf="isAdmin" class="pi auth-key" [ngClass]="ownerHasAuth ? 'pi-key' : 'pi-ban'" [title]="ownerHasAuth ? 'Auth linked' : 'No Auth'"></i>
           </h3>
           <ul *ngIf="owner">
-            <li>
-              <p-button *ngIf="isAdmin" [routerLink]="['/edit-owner', owner.owner_id]" [queryParams]="{ unit: selectedUnit }" label="edit" severity="secondary"></p-button>
+            <li class="info-row">
+              <p-button *ngIf="isAdmin" [routerLink]="['/edit-owner', owner.owner_id]" [queryParams]="{ unit: selectedUnit }" label="Edit" size="small" severity="secondary"></p-button>
               <div class="owner-details">
-                <div>{{ owner.firstname }} {{ owner.lastname }}</div>
-                <div>{{ owner.cell }}</div>
-                <div>{{ owner.email }}</div>
+                <div class="primary-line">{{ owner.firstname }} {{ owner.lastname }}</div>
+                <div *ngIf="owner.cell">
+                  <a *ngIf="!isDemo; else demoOwnerPhone" class="contact-link" [href]="telHref(owner.cell)">
+                    <i class="pi pi-phone"></i> {{ owner.cell }}
+                  </a>
+                  <ng-template #demoOwnerPhone>
+                    <span class="contact-muted"><i class="pi pi-phone"></i> {{ owner.cell }}</span>
+                  </ng-template>
+                </div>
+                <div *ngIf="owner.email">
+                  <a *ngIf="!isDemo; else demoOwnerEmail" class="contact-link" [href]="'mailto:' + owner.email">
+                    <i class="pi pi-envelope"></i> {{ owner.email }}
+                  </a>
+                  <ng-template #demoOwnerEmail>
+                    <span class="contact-muted"><i class="pi pi-envelope"></i> {{ owner.email }}</span>
+                  </ng-template>
+                </div>
               </div>
             </li>
           </ul>
@@ -42,27 +81,55 @@
             <span *ngIf="isAdmin" class="status-dot" [class.green]="residentsStatus === 'green'" [class.red]="residentsStatus === 'red'" [class.yellow]="residentsStatus === 'yellow'"></span>
           </h3>
           <ul *ngIf="residents.length > 0 || ownerOccupied; else noResidents">
-            <li *ngIf="ownerOccupied">
-              <p-button *ngIf="isAdmin" label="edit" severity="secondary" [disabled]="true"></p-button>
+            <li class="info-row" *ngIf="ownerOccupied && owner">
+              <p-button *ngIf="isAdmin" label="Edit" size="small" severity="secondary" [disabled]="true"></p-button>
               <div class="resident-details">
-                <div>{{ owner.firstname }} {{ owner.lastname }} (Owner)</div>
-                <div>{{ owner.cell }}</div>
-                <div>{{ owner.email }}</div>
+                <div class="primary-line">{{ owner.firstname }} {{ owner.lastname }} <span class="role-tag">Owner</span></div>
+                <div *ngIf="owner.cell" class="contact-muted">{{ owner.cell }}</div>
+                <div *ngIf="owner.email" class="contact-muted">{{ owner.email }}</div>
               </div>
             </li>
-            <li *ngFor="let resident of residents">
-              <p-button *ngIf="isAdmin" [routerLink]="['/edit-resident', resident.id]" [queryParams]="{ unit: selectedUnit }" label="edit" severity="secondary"></p-button>
+            <li class="info-row" *ngFor="let resident of residents">
+              <p-button *ngIf="isAdmin" [routerLink]="['/edit-resident', resident.id]" [queryParams]="{ unit: selectedUnit }" label="Edit" size="small" severity="secondary"></p-button>
               <div class="resident-details">
-                <div>{{ resident.firstname }} {{ resident.lastname }}</div>
-                <div>{{ resident.cell }}</div>
-                <div>{{ resident.email }}</div>
+                <div class="primary-line">{{ resident.firstname }} {{ resident.lastname }}</div>
+                <div *ngIf="resident.cell">
+                  <a *ngIf="!isDemo; else demoResPhone" class="contact-link" [href]="telHref(resident.cell)">
+                    <i class="pi pi-phone"></i> {{ resident.cell }}
+                  </a>
+                  <ng-template #demoResPhone>
+                    <span class="contact-muted"><i class="pi pi-phone"></i> {{ resident.cell }}</span>
+                  </ng-template>
+                </div>
+                <div *ngIf="resident.email">
+                  <a *ngIf="!isDemo; else demoResEmail" class="contact-link" [href]="'mailto:' + resident.email">
+                    <i class="pi pi-envelope"></i> {{ resident.email }}
+                  </a>
+                  <ng-template #demoResEmail>
+                    <span class="contact-muted"><i class="pi pi-envelope"></i> {{ resident.email }}</span>
+                  </ng-template>
+                </div>
               </div>
             </li>
           </ul>
           <ng-template #noResidents>
-            <p>No {{ ownerOccupied ? 'residents' : 'tenants' }} assigned.</p>
+            <p class="empty-msg">No {{ ownerOccupied ? 'residents' : 'tenants' }} assigned.</p>
           </ng-template>
-          <p-button [routerLink]="['/add-resident']" [queryParams]="{ unit: selectedUnit }" label="{{ ownerOccupied ? 'Add Resident' : 'Add Tenant' }}"></p-button>
+
+          <p-button
+            *ngIf="!isDemo"
+            [routerLink]="['/add-resident']"
+            [queryParams]="{ unit: selectedUnit }"
+            icon="pi pi-user-plus"
+            label="{{ ownerOccupied ? 'Add Resident' : 'Add Tenant' }}">
+          </p-button>
+          <p-button
+            *ngIf="isDemo"
+            type="button"
+            icon="pi pi-user-plus"
+            label="Add Resident (Demo)"
+            (onClick)="showDemoActionNotice('add a resident or tenant')">
+          </p-button>
 
           <hr class="divider" />
 
@@ -71,23 +138,51 @@
             <span *ngIf="isAdmin" class="status-dot" [class.green]="vehiclesStatus === 'green'" [class.red]="vehiclesStatus === 'red'" [class.yellow]="vehiclesStatus === 'yellow'"></span>
           </h3>
           <ul *ngIf="vehicles.length > 0; else noVehicles">
-            <li *ngFor="let vehicle of vehicles">
-              <p-button [routerLink]="['/edit-vehicle', vehicle.id]" [queryParams]="{ unit: selectedUnit }" label="edit" severity="secondary"></p-button>
+            <li class="info-row" *ngFor="let vehicle of vehicles">
+              <p-button
+                *ngIf="!isDemo"
+                [routerLink]="['/edit-vehicle', vehicle.id]"
+                [queryParams]="{ unit: selectedUnit }"
+                label="Edit"
+                size="small"
+                severity="secondary">
+              </p-button>
+              <p-button
+                *ngIf="isDemo"
+                type="button"
+                label="Edit"
+                size="small"
+                severity="secondary"
+                (onClick)="showDemoActionNotice('edit your vehicle details')">
+              </p-button>
               <div class="vehicle-details">
-                <div>{{ vehicle.make }} {{ vehicle.model }}</div>
-                <div>{{ vehicle.color }}</div>
-                <div>License: {{ vehicle.tag }}</div>
+                <div class="primary-line">{{ vehicle.make }} {{ vehicle.model }}</div>
+                <div class="contact-muted">{{ vehicle.color }} &middot; Plate: <strong>{{ vehicle.tag }}</strong></div>
               </div>
             </li>
           </ul>
           <ng-template #noVehicles>
-            <p>No vehicles assigned.</p>
+            <p class="empty-msg">No vehicles assigned.</p>
           </ng-template>
-          <p-button [routerLink]="['/add-vehicle']" [queryParams]="{ unit: selectedUnit }" label="Add Vehicle"></p-button>
+
+          <p-button
+            *ngIf="!isDemo"
+            [routerLink]="['/add-vehicle']"
+            [queryParams]="{ unit: selectedUnit }"
+            icon="pi pi-car"
+            label="Add Vehicle">
+          </p-button>
+          <p-button
+            *ngIf="isDemo"
+            type="button"
+            icon="pi pi-car"
+            label="Add Vehicle (Demo)"
+            (onClick)="showDemoActionNotice('add a vehicle to your unit')">
+          </p-button>
         </div>
       </p-fluid>
       <ng-template #loading>
-        <p-message severity="info" [closable]="false" text="Fetching data..." icon="pi pi-download"></p-message>
+        <p-message severity="info" [closable]="false" text="Fetching unit details..." icon="pi pi-spin pi-spinner"></p-message>
       </ng-template>
     </div>
   </p-card>

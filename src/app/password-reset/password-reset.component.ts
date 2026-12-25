@@ -3,14 +3,9 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl } 
 import { ActivatedRoute, Router } from '@angular/router';
 import { SupabaseService } from '../services/supabase.service';
 import { CommonModule } from '@angular/common';
-import { CardModule } from 'primeng/card';
-import { InputTextModule } from 'primeng/inputtext';
-import { FloatLabelModule } from 'primeng/floatlabel';
 import { ButtonModule } from 'primeng/button';
 import { PasswordModule } from 'primeng/password';
-import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
-import { FluidModule } from 'primeng/fluid';
 import { Subscription } from 'rxjs';
 
 const TEMP_PASSWORD = '123456';
@@ -21,17 +16,11 @@ const TEMP_PASSWORD = '123456';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    CardModule,
-    InputTextModule,
     ButtonModule,
     PasswordModule,
-    ToastModule,
-    FloatLabelModule,
-    FluidModule,
   ],
   templateUrl: './password-reset.component.html',
   styleUrls: ['./password-reset.component.scss'],
-  providers: [MessageService],
 })
 export class PasswordResetComponent implements OnInit, OnDestroy {
   resetForm: FormGroup<{
