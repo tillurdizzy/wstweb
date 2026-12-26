@@ -394,6 +394,16 @@ select {
   }
 }
 
+/* Global mobile-centered toast positioned cleanly below the sticky header */
+.wst-toast.p-toast-top-center {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(92vw, 440px) !important;
+  max-width: calc(100vw - 24px) !important;
+  top: calc(var(--wst-header-height) + env(safe-area-inset-top, 0px) + 10px) !important;
+}
+
 /* Shared Demo Preview Banner (Units & Forms when viewing logged out) */
 .demo-preview-banner {
   background: #fffbeb;

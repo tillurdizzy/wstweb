@@ -3,6 +3,10 @@ import { createClient, SupabaseClient, AuthError, PostgrestError } from '@supaba
 import { environment } from '../../environments/environment';
 import { Subscription } from 'rxjs';
 
+// Temporary preview restriction: only this email can sign in to the live portal.
+// Set to null when ready to open owner logins to all residents.
+export const RESTRICTED_LOGIN_EMAIL: string | null = 'tillurdizzy@gmail.com';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -12,11 +16,23 @@ export class SupabaseService implements OnDestroy {
   user = computed(() => this.userSignal());
   private authStateSubscription: Subscription | null = null;
 
+  isAllowedLoginEmail(email: string | null | undefined): boolean {
+    if (!RESTRICTED_LOGIN_EMAIL) return true;
+    return (email || '').trim().toLowerCase() === RESTRICTED_LOGIN_EMAIL.toLowerCase();
+  }
+
   constructor() {
     this.client = createClient(environment.supabaseUrl, environment.supabaseKey);
 
     // Initialize user state lazily with enhanced error handling
-    this.client.auth.getUser().catch((err: any) => {
+    this.client.auth.getUser().then(({ data }) => {
+      if (data?.user && !this.isAllowedLoginEmail(data.user.email)) {
+        this.client.auth.signOut().catch(() => {});
+        this.userSignal.set(null);
+      } else {
+        this.userSignal.set(data?.user || null);
+      }
+    }).catch((err: any) => {
       if (err && typeof err === 'object' && 'message' in err && 
           (err.message.includes('LockManager') || err.message.includes('storage'))) {
         console.warn('Suppressed LockManager/storage error on getUser:', err.message);
@@ -29,8 +45,13 @@ export class SupabaseService implements OnDestroy {
     // Handle auth state changes with proper subscription
     this.authStateSubscription = (this.client.auth.onAuthStateChange((event, session) => {
       try {
-        if (session) {
+        if (session?.user && !this.isAllowedLoginEmail(session.user.email)) {
+          this.client.auth.signOut().catch(() => {});
+          this.userSignal.set(null);
+        } else if (session) {
           this.userSignal.set(session.user);
+        } else {
+          this.userSignal.set(null);
         }
       } catch (err: any) {
         if (err && typeof err === 'object' && 'message' in err && 
@@ -57,6 +78,11 @@ export class SupabaseService implements OnDestroy {
         console.error('Error getting user:', (error as AuthError).message);
         throw error;
       }
+      if (data?.user && !this.isAllowedLoginEmail(data.user.email)) {
+        await this.client.auth.signOut().catch(() => {});
+        this.userSignal.set(null);
+        return { data: { user: null }, error: null } as { data: any; error: AuthError | null };
+      }
       this.userSignal.set(data?.user || null);
       return { data, error } as { data: any; error: AuthError | null };
     } catch (err: any) {
@@ -70,13 +96,26 @@ export class SupabaseService implements OnDestroy {
   }
 
   async signInWithPassword(credentials: { email: string; password: string }) {
+    if (!this.isAllowedLoginEmail(credentials.email)) {
+      return { data: { user: null, session: null }, error: null, demoOnly: true } as {
+        data: any;
+        error: AuthError | null;
+        demoOnly?: boolean;
+      };
+    }
+
     try {
       const { data, error } = await this.client.auth.signInWithPassword(credentials);
       if (error) {
         console.error('Error signing in:', (error as AuthError).message);
         throw error;
       }
-      return { data, error } as { data: any; error: AuthError | null };
+      if (data?.user && !this.isAllowedLoginEmail(data.user.email)) {
+        await this.client.auth.signOut().catch(() => {});
+        this.userSignal.set(null);
+        return { data: { user: null, session: null }, error: null, demoOnly: true };
+      }
+      return { data, error, demoOnly: false } as { data: any; error: AuthError | null; demoOnly?: boolean };
     } catch (err: any) {
       if (err && typeof err === 'object' && 'message' in err) {
         console.warn('Caught error in signInWithPassword:', err.message);
@@ -88,6 +127,10 @@ export class SupabaseService implements OnDestroy {
   }
 
   async resetPasswordForEmail(email: string) {
+    if (!this.isAllowedLoginEmail(email)) {
+      return { error: null, demoOnly: true } as { error: AuthError | null; demoOnly?: boolean };
+    }
+
     const redirectTo = `${window.location.origin}/password-reset`;
     console.log('Redirect URL for reset:', redirectTo);
     try {

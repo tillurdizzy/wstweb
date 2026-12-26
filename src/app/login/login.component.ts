@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { SupabaseService } from '../services/supabase.service';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -16,6 +16,7 @@ const TEMP_PASSWORD = '123456';
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    RouterModule,
     InputTextModule,
     ButtonModule,
     PasswordModule,
@@ -51,9 +52,29 @@ export class LoginComponent {
     const email = (this.loginForm.value.email || '').trim();
     const password = this.loginForm.value.password || '';
 
-    try {
-      const { data, error } = await this.supabaseService.signInWithPassword({ email, password });
+    if (!this.supabaseService.isAllowedLoginEmail(email)) {
       this.loading = false;
+      this.messageService.add({
+        severity: 'info',
+        summary: 'Preview Mode',
+        detail: 'Owner logins are not open yet. Opening the interactive Demo Preview for you!',
+      });
+      this.router.navigate(['/units']);
+      return;
+    }
+
+    try {
+      const { data, error, demoOnly } = await this.supabaseService.signInWithPassword({ email, password });
+      this.loading = false;
+      if (demoOnly) {
+        this.messageService.add({
+          severity: 'info',
+          summary: 'Preview Mode',
+          detail: 'Owner logins are not open yet. Opening the interactive Demo Preview for you!',
+        });
+        this.router.navigate(['/units']);
+        return;
+      }
       if (error) {
         this.messageService.add({
           severity: 'error',
@@ -93,6 +114,15 @@ export class LoginComponent {
         severity: 'warn',
         summary: 'Enter Your Email',
         detail: 'Enter a valid email address above, then tap Forgot / Reset Password.',
+      });
+      return;
+    }
+
+    if (!this.supabaseService.isAllowedLoginEmail(email)) {
+      this.messageService.add({
+        severity: 'info',
+        summary: 'Preview Mode',
+        detail: 'Owner logins are not open yet. You can explore the full portal in Demo Preview without signing in.',
       });
       return;
     }
