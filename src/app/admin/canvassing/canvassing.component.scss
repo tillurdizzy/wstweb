@@ -113,6 +113,17 @@ textarea {
   color: #fff !important;
 }
 
+:host ::ng-deep .icon .p-button.proxy-collected,
+:host ::ng-deep .icon .p-button.proxy-collected.p-button-secondary {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #fff !important;
+}
+
+:host ::ng-deep .icon .p-button.proxy-collected .p-button-icon {
+  color: #fff !important;
+}
+
 .saved {
   margin: 0 0 12px 0;
   text-align: center;

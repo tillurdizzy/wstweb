@@ -13,7 +13,7 @@
         <tbody>
           <tr *ngFor="let row of rows">
             <td class="icon">
-              <p-button icon="pi pi-pencil" severity="secondary" [styleClass]="row.isOffsite ? 'primary-comment' : ''" (click)="openUnit(row.unit)"></p-button>
+              <p-button icon="pi pi-pencil" severity="secondary" [styleClass]="row.isProxyCollected ? 'proxy-collected' : (row.isOffsite ? 'primary-comment' : '')" (click)="openUnit(row.unit)"></p-button>
             </td>
             <td>
               {{ row.label }}
