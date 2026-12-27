@@ -65,11 +65,18 @@
           <i [class]="resetting ? 'pi pi-spin pi-spinner' : 'pi pi-key'"></i>
           <span>{{ resetting ? 'Sending reset link...' : 'Forgot / Reset Password' }}</span>
         </button>
+        <button
+          type="button"
+          class="demo-tour-btn"
+          (click)="startDemoTour()"
+          [disabled]="loading || resetting">
+          <i class="pi pi-compass"></i>
+          <span>Take the Interactive Guided Demo</span>
+        </button>
       </div>
 
       <p class="auth-help">
-        Owner sign-in is currently in preview mode. Anyone can explore the portal using the
-        <a routerLink="/units"><strong>interactive Demo Preview</strong></a> without logging in.
+        Owner sign-in is currently in preview mode. Tap above for a guided walkthrough of the portal without logging in.
       </p>
     </form>
   </section>

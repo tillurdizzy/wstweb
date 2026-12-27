@@ -1,0 +1,91 @@
+<ng-container *ngIf="tour.active()">
+  <!-- Collapsed compact pill so users can freely scroll/test the page -->
+  <button
+    *ngIf="tour.collapsed(); else expandedCard"
+    type="button"
+    class="tour-pill-resume"
+    (click)="tour.toggleCollapse()">
+    <i class="pi pi-compass"></i>
+    <span>Demo Tour ({{ tour.stepIndex() + 1 }}/{{ tour.totalSteps }}) &middot; Tap to Continue</span>
+    <i class="pi pi-chevron-up"></i>
+  </button>
+
+  <!-- Floating Interactive Coach Card -->
+  <ng-template #expandedCard>
+    <aside class="tour-card" role="dialog" aria-label="Interactive demo tour">
+      <div class="tour-progress-track">
+        <div class="tour-progress-fill" [style.width.%]="tour.progressPercent()"></div>
+      </div>
+
+      <div class="tour-top-row">
+        <div class="tour-step-badge">
+          <i class="pi" [ngClass]="tour.currentStep().icon"></i>
+          <span>Step {{ tour.stepIndex() + 1 }} of {{ tour.totalSteps }}</span>
+        </div>
+
+        <div class="tour-top-actions">
+          <button
+            type="button"
+            class="tour-icon-btn"
+            (click)="tour.toggleCollapse()"
+            aria-label="Minimize tour"
+            title="Minimize to see full page">
+            <i class="pi pi-chevron-down"></i>
+          </button>
+          <button
+            type="button"
+            class="tour-icon-btn"
+            (click)="tour.close()"
+            aria-label="Close tour"
+            title="Exit tour">
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="tour-title">{{ tour.currentStep().title }}</h2>
+      <p class="tour-body">{{ tour.currentStep().body }}</p>
+
+      <div class="tour-hint">
+        <i class="pi pi-hand-point-up"></i>
+        <span>{{ tour.currentStep().tryHint }}</span>
+      </div>
+
+      <div class="tour-controls">
+        <button
+          *ngIf="!tour.isFirst()"
+          type="button"
+          class="tour-btn secondary"
+          (click)="tour.previous()">
+          <i class="pi pi-arrow-left"></i>
+          <span>Back</span>
+        </button>
+
+        <button
+          *ngIf="tour.isFirst()"
+          type="button"
+          class="tour-btn secondary"
+          (click)="tour.close()">
+          <span>Skip</span>
+        </button>
+
+        <button
+          *ngIf="tour.isLast()"
+          type="button"
+          class="tour-btn secondary"
+          (click)="tour.restart()">
+          <i class="pi pi-refresh"></i>
+          <span>Replay</span>
+        </button>
+
+        <button
+          type="button"
+          class="tour-btn primary"
+          (click)="tour.next()">
+          <span>{{ tour.isLast() ? 'Done' : 'Next' }}</span>
+          <i class="pi" [ngClass]="tour.isLast() ? 'pi-check' : 'pi-arrow-right'"></i>
+        </button>
+      </div>
+    </aside>
+  </ng-template>
+</ng-container>

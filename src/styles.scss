@@ -404,6 +404,27 @@ select {
   top: calc(var(--wst-header-height) + env(safe-area-inset-top, 0px) + 10px) !important;
 }
 
+/* Interactive Demo Tour spotlight pulse */
+.wst-tour-spotlight {
+  position: relative;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px #f59e0b, 0 0 0 8px rgba(245, 158, 11, 0.25) !important;
+  animation: wst-tour-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes wst-tour-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px #f59e0b, 0 0 0 6px rgba(245, 158, 11, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #d97706, 0 0 0 11px rgba(245, 158, 11, 0.1);
+  }
+}
+
+.app-main.tour-open {
+  padding-bottom: calc(var(--wst-bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 275px) !important;
+}
+
 /* Shared Demo Preview Banner (Units & Forms when viewing logged out) */
 .demo-preview-banner {
   background: #fffbeb;

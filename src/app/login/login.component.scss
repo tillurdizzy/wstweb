@@ -107,6 +107,25 @@
   }
 }
 
+.demo-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #f3d6c4;
+  background: var(--wst-accent-soft);
+  color: #9a3412;
+  font: 650 0.88rem inherit;
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
 .auth-help {
   margin: 2px 0 0;
   text-align: center;

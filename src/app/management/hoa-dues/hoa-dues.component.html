@@ -9,7 +9,7 @@
       <div class="zelle-box">
         <div class="zelle-label">Zelle Recipient Email</div>
         <div class="zelle-email">{{ zelleEmail }}</div>
-        <button type="button" class="copy-btn" [class.copied]="copied" (click)="copyZelleEmail()">
+        <button type="button" class="copy-btn" data-tour="dues-copy-btn" [class.copied]="copied" (click)="copyZelleEmail()">
           <i [class]="copied ? 'pi pi-check' : 'pi pi-copy'"></i>
           <span>{{ copied ? 'Copied to Clipboard!' : 'Copy Zelle Email' }}</span>
         </button>

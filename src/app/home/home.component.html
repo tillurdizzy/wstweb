@@ -27,9 +27,9 @@
           <i class="pi pi-sign-in"></i>
           <span>Owner Sign In</span>
         </button>
-        <button type="button" class="hero-cta secondary" (click)="goToAccount()">
-          <i class="pi pi-eye"></i>
-          <span>Preview Demo</span>
+        <button type="button" class="hero-cta demo-flash" (click)="startDemoTour()">
+          <i class="pi pi-compass"></i>
+          <span>Guided Demo</span>
         </button>
       </div>
     </ng-template>
@@ -44,21 +44,15 @@
     <p class="notice-body">
       This portal was built by Westbury Square owners as a working preview of what our community site can be. It is <strong>not yet the official Association website</strong>.
       <ng-container *ngIf="!isLoggedIn">
-        Tap <strong>My Unit</strong> or any <strong>Form</strong> below to explore a sample demo—and join our WhatsApp group to stay in the loop as we prepare to bring this live!
+        Click the <strong>Guided Demo</strong> button above to take a quick interactive tour!
       </ng-container>
     </p>
-    <div class="notice-actions" *ngIf="!isLoggedIn">
-      <a class="notice-link" [routerLink]="['/whatsapp']">
-        <i class="pi pi-comments"></i>
-        Join WST WhatsApp Group
-      </a>
-    </div>
   </section>
 
   <!-- Primary Quick Actions (2-column mobile tile grid) -->
   <section class="section-block">
     <h2 class="section-heading">Quick Actions</h2>
-    <div class="quick-grid">
+    <div class="quick-grid" data-tour="home-quick-grid">
       <button type="button" class="quick-tile" (click)="goToForm('/management/forms/work-order')">
         <span class="tile-icon tile-slate">
           <i class="pi pi-wrench"></i>

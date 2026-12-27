@@ -187,6 +187,13 @@
       </li>
 
       <li *ngIf="!isLoggedIn">
+        <button type="button" pRipple class="menu-item" (click)="startDemoTour()">
+          <i class="pi pi-compass"></i>
+          <span>Start Guided Demo Tour</span>
+        </button>
+      </li>
+
+      <li *ngIf="!isLoggedIn">
         <button type="button" pRipple class="menu-item" (click)="goToLogin()">
           <i class="pi pi-sign-in"></i>
           <span>Sign In</span>
@@ -289,9 +296,11 @@
 
 <p-toast position="top-center" styleClass="wst-toast"></p-toast>
 
-<main class="content-container app-main">
+<main class="content-container app-main" [class.tour-open]="demoTour.active() && !demoTour.collapsed()">
   <router-outlet></router-outlet>
 </main>
+
+<app-demo-tour-overlay></app-demo-tour-overlay>
 
 <nav class="bottom-nav" aria-label="Main navigation">
   <div class="bottom-nav-inner">
@@ -300,7 +309,7 @@
       <span>Home</span>
     </a>
 
-    <button type="button" class="bottom-tab" (click)="goToReports()" [class.active]="isTabActive('report')">
+    <button type="button" class="bottom-tab" data-tour="bottom-tab-report" (click)="goToReports()" [class.active]="isTabActive('report')">
       <i class="pi pi-wrench"></i>
       <span>Report</span>
     </button>
@@ -310,12 +319,12 @@
       <span>News</span>
     </a>
 
-    <a class="bottom-tab" [routerLink]="['/governance']" [class.active]="isTabActive('hoa')">
+    <a class="bottom-tab" data-tour="bottom-tab-hoa" [routerLink]="['/governance']" [class.active]="isTabActive('hoa')">
       <i class="pi pi-building"></i>
       <span>HOA</span>
     </a>
 
-    <button type="button" class="bottom-tab" (click)="goToAccount()" [class.active]="isTabActive('account')">
+    <button type="button" class="bottom-tab" data-tour="bottom-tab-account" (click)="goToAccount()" [class.active]="isTabActive('account')">
       <i class="pi pi-user"></i>
       <span>My Unit</span>
     </button>

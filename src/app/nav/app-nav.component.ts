@@ -1,6 +1,8 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
 import { Router, RouterModule, NavigationEnd, RouterOutlet } from '@angular/router';
 import { SupabaseService } from '../services/supabase.service';
+import { DemoTourService } from '../services/demo-tour.service';
+import { DemoTourOverlayComponent } from '../shared/demo-tour-overlay/demo-tour-overlay.component';
 import { DrawerModule } from 'primeng/drawer';
 import { RippleModule } from 'primeng/ripple';
 import { ToastModule } from 'primeng/toast';
@@ -11,7 +13,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-app-nav',
   standalone: true,
-  imports: [RouterModule, DrawerModule, RippleModule, ToastModule, CommonModule, RouterOutlet],
+  imports: [RouterModule, DrawerModule, RippleModule, ToastModule, CommonModule, RouterOutlet, DemoTourOverlayComponent],
   templateUrl: './app-nav.component.html',
   styleUrls: ['./app-nav.component.scss'],
 })
@@ -23,6 +25,7 @@ export class AppNavComponent implements OnInit, OnDestroy {
   isAdmin = false;
   userEmail: string | null = null;
   currentPath = '/home';
+  demoTour = inject(DemoTourService);
 
   private cachedAdminUserId: string | null = null;
   private routerSub: Subscription | null = null;
@@ -127,6 +130,11 @@ export class AppNavComponent implements OnInit, OnDestroy {
   goToLogin() {
     this.visible = false;
     this.router.navigate(['/login']);
+  }
+
+  startDemoTour() {
+    this.visible = false;
+    this.demoTour.start();
   }
 
   goToReports() {

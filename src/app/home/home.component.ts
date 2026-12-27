@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SupabaseService } from '../services/supabase.service';
+import { DemoTourService } from '../services/demo-tour.service';
 import { Router, RouterModule } from '@angular/router';
 
 @Component({
@@ -18,6 +19,7 @@ export class HomeComponent implements OnInit {
   isLoggedIn = false;
 
   private supabaseService = inject(SupabaseService);
+  private demoTour = inject(DemoTourService);
   private router = inject(Router);
 
   async ngOnInit() {
@@ -64,6 +66,10 @@ export class HomeComponent implements OnInit {
 
   goToLogin() {
     this.router.navigate(['/login']);
+  }
+
+  startDemoTour() {
+    this.demoTour.start();
   }
 
   goToForm(path: string) {

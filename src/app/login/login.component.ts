@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { SupabaseService } from '../services/supabase.service';
+import { DemoTourService } from '../services/demo-tour.service';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
@@ -32,6 +33,7 @@ export class LoginComponent {
   constructor(
     private fb: FormBuilder,
     private supabaseService: SupabaseService,
+    private demoTour: DemoTourService,
     private router: Router,
     private route: ActivatedRoute,
     private messageService: MessageService
@@ -57,9 +59,9 @@ export class LoginComponent {
       this.messageService.add({
         severity: 'info',
         summary: 'Preview Mode',
-        detail: 'Owner logins are not open yet. Opening the interactive Demo Preview for you!',
+        detail: 'Owner logins are not open yet. Starting the interactive guided demo for you!',
       });
-      this.router.navigate(['/units']);
+      this.demoTour.start();
       return;
     }
 
@@ -70,9 +72,9 @@ export class LoginComponent {
         this.messageService.add({
           severity: 'info',
           summary: 'Preview Mode',
-          detail: 'Owner logins are not open yet. Opening the interactive Demo Preview for you!',
+          detail: 'Owner logins are not open yet. Starting the interactive guided demo for you!',
         });
-        this.router.navigate(['/units']);
+        this.demoTour.start();
         return;
       }
       if (error) {
@@ -152,5 +154,9 @@ export class LoginComponent {
     } finally {
       this.resetting = false;
     }
+  }
+
+  startDemoTour() {
+    this.demoTour.start();
   }
 }
