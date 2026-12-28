@@ -3,9 +3,12 @@ import { createClient, SupabaseClient, AuthError, PostgrestError } from '@supaba
 import { environment } from '../../environments/environment';
 import { Subscription } from 'rxjs';
 
-// Temporary preview restriction: only this email can sign in to the live portal.
+// Temporary preview restriction: only these emails can sign in to the live portal.
 // Set to null when ready to open owner logins to all residents.
-export const RESTRICTED_LOGIN_EMAIL: string | null = 'tillurdizzy@gmail.com';
+export const RESTRICTED_LOGIN_EMAILS: string[] | null = [
+  'tillurdizzy@gmail.com',
+  'katlife@aol.com',
+];
 
 @Injectable({
   providedIn: 'root',
@@ -17,8 +20,9 @@ export class SupabaseService implements OnDestroy {
   private authStateSubscription: Subscription | null = null;
 
   isAllowedLoginEmail(email: string | null | undefined): boolean {
-    if (!RESTRICTED_LOGIN_EMAIL) return true;
-    return (email || '').trim().toLowerCase() === RESTRICTED_LOGIN_EMAIL.toLowerCase();
+    if (!RESTRICTED_LOGIN_EMAILS || RESTRICTED_LOGIN_EMAILS.length === 0) return true;
+    const normalized = (email || '').trim().toLowerCase();
+    return RESTRICTED_LOGIN_EMAILS.some((allowed) => allowed.toLowerCase() === normalized);
   }
 
   constructor() {

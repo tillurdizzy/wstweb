@@ -3,39 +3,24 @@
     <ng-template #title>Canvassing</ng-template>
     <div class="card-content">
       <p class="for-percent">Voting FOR: {{ forCount }} units / {{ forPercent }}%</p>
-      <div class="field">
+      <div class="field controls-row">
         <select id="group" [(ngModel)]="group" (ngModelChange)="load()" [compareWith]="sameGroup">
           <option *ngFor="let g of groups" [ngValue]="g">{{ g.label }}</option>
         </select>
+        <p-button label="Results" (click)="resultsVisible = true"></p-button>
       </div>
 
       <table>
         <tbody>
           <tr *ngFor="let row of rows">
             <td class="icon">
-              <p-button icon="pi pi-pencil" severity="secondary" [styleClass]="row.isProxyCollected ? 'proxy-collected' : (row.isOffsite ? 'primary-comment' : '')" (click)="openUnit(row.unit)"></p-button>
+              <p-button icon="pi pi-check" severity="secondary" [styleClass]="checkStyleClass(row)" (click)="openUnit(row.unit)"></p-button>
             </td>
             <td>
               {{ row.label }}
-              <span
-                *ngIf="voteMark(row.vote, row.proxy) as mark"
-                class="vote-box"
-                [ngClass]="mark.tone"
-              >
-                <i class="pi" [ngClass]="mark.icon"></i>
-              </span>
-              <span *ngIf="row.booklet" class="vote-box booklet" title="Gave booklet">
-                <i class="pi pi-book"></i>
-              </span>
-              <span *ngIf="row.hasMessage" class="vote-box message" title="Message or Gmail">
-                <i class="pi pi-comment"></i>
-              </span>
-              <span *ngIf="row.hasUsps" class="vote-box usps" title="USPS">
-                <i class="pi pi-envelope"></i>
-              </span>
             </td>
             <td class="icon">
-              <p-button icon="pi pi-comment" severity="secondary" [styleClass]="row.isPrimary ? 'primary-comment' : ''" (click)="showNote(row)"></p-button>
+              <p-button icon="pi pi-comment" severity="secondary" (click)="showNote(row)"></p-button>
             </td>
           </tr>
           <tr *ngIf="rows.length === 0">
@@ -48,9 +33,6 @@
 
   <p-dialog [(visible)]="noteVisible" [modal]="true" [style]="{ width: '92vw', maxWidth: '440px' }" [showHeader]="false">
     <h3 class="popup-who">{{ popupLabel }}</h3>
-    <h3 class="popup-title">Last Note:</h3>
-    <p class="note">{{ noteText }}</p>
-    <hr class="divider" />
     <h3 class="popup-title">Status</h3>
     <div class="check-list">
       <label *ngFor="let item of contactChoices">
@@ -68,5 +50,28 @@
   <p-dialog [(visible)]="savedVisible" [modal]="true" [closable]="false" [showHeader]="false" [style]="{ width: '240px' }">
     <p class="saved">Saved!</p>
     <p-button label="OK" (click)="savedVisible = false"></p-button>
+  </p-dialog>
+
+  <p-dialog [(visible)]="resultsVisible" [modal]="true" [style]="{ width: '92vw', maxWidth: '360px' }" header="Results">
+    <div class="results-list">
+      <div class="results-row">
+        <span class="result-badge green"><i class="pi pi-check"></i></span>
+        <span class="result-label">FOR US</span>
+        <span class="result-count">{{ resultsForCount }}</span>
+      </div>
+      <div class="results-row">
+        <span class="result-badge orange"><i class="pi pi-check"></i></span>
+        <span class="result-label">Collected</span>
+        <span class="result-count">{{ resultsCollectedCount }}</span>
+      </div>
+      <div class="results-row">
+        <span class="result-badge dark-gray"><i class="pi pi-check"></i></span>
+        <span class="result-label">AGAINST US</span>
+        <span class="result-count">{{ resultsAgainstCount }}</span>
+      </div>
+    </div>
+    <div class="results-actions">
+      <p-button label="Close" severity="secondary" (click)="resultsVisible = false"></p-button>
+    </div>
   </p-dialog>
 </div>

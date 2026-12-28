@@ -24,16 +24,13 @@ export class CanvassingComponent implements OnInit {
     { label: '500s', from: 500, to: 599 },
   ];
   contactChoices = [
-    'Gave booklet',
-    'Try again later',
-    'FOR Us - No Action Needed',
-    'FOR Us - Needs follow-up',
+    'FOR Us',
     'Proxy collected',
     'AGAINST Us',
     'Reset',
   ];
   group = this.groups[0];
-  rows: { unit: number | null; label: string; note: string; vote: string; proxy: string; isPrimary: boolean; isOffsite: boolean; isProxyCollected: boolean; booklet: boolean; hasMessage: boolean; hasUsps: boolean; rawGroup?: any }[] = [];
+  rows: { unit: number | null; label: string; note: string; vote: string; proxy: string }[] = [];
   noteVisible = false;
   noteText = '';
   forPercent = '0.0';
@@ -45,6 +42,10 @@ export class CanvassingComponent implements OnInit {
   savingContact = false;
   signedInEmail = '';
   savedVisible = false;
+  resultsVisible = false;
+  resultsForCount = 0;
+  resultsCollectedCount = 0;
+  resultsAgainstCount = 0;
   popupLabel = '';
 
   constructor(
@@ -61,16 +62,36 @@ export class CanvassingComponent implements OnInit {
   async load() {
     const { data: all, error: allError } = await this.supabase.client
       .from('election')
-      .select('unit, vote');
+      .select('unit, vote, proxy');
     if (!allError) {
-      const stats = this.percentFor(all || []);
+      const allRows = all || [];
+      const stats = this.percentFor(allRows);
       this.forPercent = stats.percent;
       this.forCount = stats.count;
+
+      let forTotal = 0;
+      let collectedTotal = 0;
+      let againstTotal = 0;
+      for (const r of allRows) {
+        const voteNorm = String(r.vote ?? '').trim().toUpperCase();
+        const proxyNorm = String(r.proxy ?? '').trim().toLowerCase();
+        if (proxyNorm === 'collected' || proxyNorm === 'proxy collected') {
+          collectedTotal += 1;
+        }
+        if (voteNorm === 'FOR') {
+          forTotal += 1;
+        } else if (voteNorm === 'AGAINST') {
+          againstTotal += 1;
+        }
+      }
+      this.resultsForCount = forTotal;
+      this.resultsCollectedCount = collectedTotal;
+      this.resultsAgainstCount = againstTotal;
     }
 
     const { data, error } = await this.supabase.client
       .from('election')
-      .select('unit, name, notes, vote, proxy, "group", booklet, message, usps, gmail')
+      .select('unit, name, notes, vote, proxy')
       .gte('unit', this.group.from)
       .lte('unit', this.group.to)
       .order('unit');
@@ -80,23 +101,13 @@ export class CanvassingComponent implements OnInit {
       return;
     }
 
-    this.rows = (data || []).map((row: any) => {
-      const proxyNorm = String(row.proxy ?? '').trim().toLowerCase();
-      return {
-        unit: row.unit,
-        label: `${row.unit ?? ''} - ${row.name || ''}`.trim(),
-        note: this.lastNote(row.notes),
-        vote: row.vote || '',
-        proxy: row.proxy || '',
-        isPrimary: String(row.group ?? '').trim().toLowerCase() === 'primary',
-        isOffsite: String(row.group ?? '').trim().toLowerCase() === 'offsite',
-        isProxyCollected: proxyNorm === 'collected' || proxyNorm === 'proxy collected',
-        booklet: !!row.booklet,
-        hasMessage: row.message != null || row.gmail != null,
-        hasUsps: row.usps != null,
-        rawGroup: row.group,
-      };
-    });
+    this.rows = (data || []).map((row: any) => ({
+      unit: row.unit,
+      label: `${row.unit ?? ''} - ${row.name || ''}`.trim(),
+      note: this.lastNote(row.notes),
+      vote: row.vote || '',
+      proxy: row.proxy || '',
+    }));
   }
 
   openUnit(unit: number | null) {
@@ -148,18 +159,11 @@ export class CanvassingComponent implements OnInit {
       ? `${this.noteText}\n\n${block}`
       : block;
 
-        const patch: any = { notes: history };
-    if (
-      this.contactChoice &&
-      this.contactChoice !== 'Try again later' &&
-      this.contactChoice !== 'Gave booklet'
-    ) {
+    const patch: any = { notes: history };
+    if (this.contactChoice) {
       const mapped = this.voteProxyFor(this.contactChoice);
       patch.vote = mapped.vote;
       patch.proxy = mapped.proxy;
-    }
-    if (this.contactChoice === 'Gave booklet') {
-      patch.booklet = true;
     }
 
     const { error } = await this.supabase.client
@@ -177,18 +181,17 @@ export class CanvassingComponent implements OnInit {
     this.contactNote = '';
     if (this.contactChoice === 'Reset') this.contactChoice = null;
     this.noteVisible = false;
-    this.contactNote = '';
-    if (this.contactChoice === 'Reset') this.contactChoice = null;
     this.savedVisible = true;
     await this.load();
   }
 
-  voteMark(vote: string, proxy: string): { icon: string; tone: string } | null {
-    if (vote === 'AGAINST') return { icon: 'pi pi-times', tone: 'red' };
-    if (vote !== 'FOR') return null;
-    if (proxy === 'Collected') return { icon: 'pi pi-check-square', tone: 'green' };
-    if (proxy === 'Promised') return { icon: 'pi pi-check', tone: 'orange' };
-    return { icon: 'pi pi-check', tone: 'green' };
+  checkStyleClass(row: { vote: string; proxy: string }): string {
+    const proxyNorm = String(row.proxy ?? '').trim().toLowerCase();
+    const voteNorm = String(row.vote ?? '').trim().toUpperCase();
+    if (proxyNorm === 'collected' || proxyNorm === 'proxy collected') return 'check-green';
+    if (voteNorm === 'AGAINST') return 'check-against';
+    if (voteNorm === 'FOR') return 'check-orange';
+    return '';
   }
 
   sameGroup = (a: any, b: any) => a?.label === b?.label;
@@ -220,9 +223,7 @@ export class CanvassingComponent implements OnInit {
 
   private voteProxyFor(choice: string | null): { vote: string | null; proxy: string | null } {
     switch (choice) {
-      case 'FOR Us - No Action Needed':
-        return { vote: 'FOR', proxy: 'NA' };
-      case 'FOR Us - Needs follow-up':
+      case 'FOR Us':
         return { vote: 'FOR', proxy: 'Promised' };
       case 'Proxy collected':
         return { vote: 'FOR', proxy: 'Collected' };
@@ -237,8 +238,7 @@ export class CanvassingComponent implements OnInit {
 
   private choiceFromRow(vote: string | null, proxy: string | null): string | null {
     if (proxy === 'Collected') return 'Proxy collected';
-    if (proxy === 'Promised') return 'FOR Us - Needs follow-up';
-    if (vote === 'FOR') return 'FOR Us - No Action Needed';
+    if (vote === 'FOR') return 'FOR Us';
     if (vote === 'AGAINST') return 'AGAINST Us';
     return null;
   }
